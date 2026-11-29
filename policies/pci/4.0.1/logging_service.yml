@@ -1,6 +1,9 @@
 id: logging_service
 framework: pci
 version: 4.0.1
+category: 10
+category_title: "Log and monitor all access"
+category_source: catalog
 title: "A logging or audit service is running"
 check: process
 desired: running

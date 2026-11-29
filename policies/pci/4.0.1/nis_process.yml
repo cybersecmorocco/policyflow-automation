@@ -1,6 +1,9 @@
 id: nis_process
 framework: pci
 version: 4.0.1
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The NIS client is not running"
 check: process
 desired: "not running"

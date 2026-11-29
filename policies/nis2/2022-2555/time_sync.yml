@@ -1,6 +1,9 @@
 id: time_sync
 framework: nis2
 version: 2022-2555
+category: g
+category_title: "Basic cyber hygiene and cybersecurity training"
+category_source: catalog
 title: "A time synchronization service is running"
 check: process
 desired: running

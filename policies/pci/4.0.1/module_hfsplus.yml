@@ -1,6 +1,9 @@
 id: module_hfsplus
 framework: pci
 version: 4.0.1
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The hfsplus kernel module is disabled"
 check: module_disabled
 module: hfsplus

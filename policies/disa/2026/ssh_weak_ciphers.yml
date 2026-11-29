@@ -1,6 +1,9 @@
 id: ssh_weak_ciphers
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "SSH does not offer weak ciphers"
 check: ssh_banned
 key: ciphers

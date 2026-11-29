@@ -1,6 +1,9 @@
 id: kernel_aslr
 framework: nis2
 version: 2022-2555
+category: g
+category_title: "Basic cyber hygiene and cybersecurity training"
+category_source: catalog
 title: "The host randomizes process address space"
 check: sysctl
 key: kernel.randomize_va_space

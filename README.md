@@ -35,7 +35,9 @@ The check writes a PDF.
 
 - The first page is a dashboard: machines in scope, an overall score, pass, fail, and waived counts, and a score for each framework.
 - The next pages summarize the fleet, one row per machine.
-- When the config asks for detail, each machine gets its own pages: control, framework, result, actual value, and expected value.
+- The dashboard lists a score for each category in the selected release. CIS categories are the 18 controls, NIST categories are the 20 families, PCI categories are the 12 requirements, HIPAA categories are the standards, NIS2 categories are the Article 21 measures or the 2024 annex sections, and DISA categories are CAT I, CAT II, and CAT III.
+- When the config asks for detail, each machine gets its own pages: control, category, result, actual value, and expected value.
+- An optional `categories` block in the config checks only the groups you name. Omit it and every group in the selected release is checked.
 
 The check writes that dashboard to `reports/policyflow.pdf`. If the config includes email settings, the playbook sends that PDF. If the email block is absent, the file is still written and nothing is sent.
 

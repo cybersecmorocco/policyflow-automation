@@ -1,6 +1,9 @@
 id: sudo_installed
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Privilege changes go through sudo"
 check: package
 package: sudo

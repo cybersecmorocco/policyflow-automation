@@ -1,6 +1,9 @@
 id: net_ipv4_echo_broadcast
 framework: cis
 version: 8.1
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "The host ignores broadcast ICMP echo"
 check: sysctl
 key: net.ipv4.icmp_echo_ignore_broadcasts

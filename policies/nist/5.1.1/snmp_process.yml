@@ -1,6 +1,9 @@
 id: snmp_process
 framework: nist
 version: 5.1.1
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The SNMP service is not running"
 check: process
 desired: "not running"

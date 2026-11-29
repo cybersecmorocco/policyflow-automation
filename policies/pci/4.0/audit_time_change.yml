@@ -1,6 +1,9 @@
 id: audit_time_change
 framework: pci
 version: 4.0
+category: 10
+category_title: "Log and monitor all access"
+category_source: catalog
 title: "Audit rules watch changes to the system time"
 check: audit_rule
 needle: time-change

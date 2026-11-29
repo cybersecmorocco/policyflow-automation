@@ -1,6 +1,9 @@
 id: firewall_default
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The host firewall drops traffic that is not allowed"
 check: firewall_default
 desired: drop

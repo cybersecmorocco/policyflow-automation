@@ -163,6 +163,276 @@ MANUAL = {
 }
 
 
+CIS_GROUPS = {
+    "1": "Inventory and Control of Enterprise Assets",
+    "2": "Inventory and Control of Software Assets",
+    "3": "Data Protection",
+    "4": "Secure Configuration of Enterprise Assets and Software",
+    "5": "Account Management",
+    "6": "Access Control Management",
+    "7": "Continuous Vulnerability Management",
+    "8": "Audit Log Management",
+    "9": "Email and Web Browser Protections",
+    "10": "Malware Defenses",
+    "11": "Data Recovery",
+    "12": "Network Infrastructure Management",
+    "13": "Network Monitoring and Defense",
+    "14": "Security Awareness and Skills Training",
+    "15": "Service Provider Management",
+    "16": "Application Software Security",
+    "17": "Incident Response Management",
+    "18": "Penetration Testing",
+    "govern": "Govern",
+}
+
+NIST_GROUPS = {
+    "AC": "Access Control",
+    "AT": "Awareness and Training",
+    "AU": "Audit and Accountability",
+    "CA": "Assessment, Authorization, and Monitoring",
+    "CM": "Configuration Management",
+    "CP": "Contingency Planning",
+    "IA": "Identification and Authentication",
+    "IR": "Incident Response",
+    "MA": "Maintenance",
+    "MP": "Media Protection",
+    "PE": "Physical and Environmental Protection",
+    "PL": "Planning",
+    "PM": "Program Management",
+    "PS": "Personnel Security",
+    "PT": "PII Processing and Transparency",
+    "RA": "Risk Assessment",
+    "SA": "System and Services Acquisition",
+    "SC": "System and Communications Protection",
+    "SI": "System and Information Integrity",
+    "SR": "Supply Chain Risk Management",
+}
+
+PCI_GROUPS = {
+    "1": "Install and maintain network security controls",
+    "2": "Apply secure configurations to all system components",
+    "3": "Protect stored account data",
+    "4": "Protect cardholder data with strong cryptography during transmission",
+    "5": "Protect all systems and networks from malicious software",
+    "6": "Develop and maintain secure systems and software",
+    "7": "Restrict access by business need to know",
+    "8": "Identify users and authenticate access",
+    "9": "Restrict physical access to cardholder data",
+    "10": "Log and monitor all access",
+    "11": "Test security of systems and networks regularly",
+    "12": "Support information security with organizational policies and programs",
+}
+
+HIPAA_GROUPS = {
+    "164.308(a)(3)": "Workforce security",
+    "164.308(a)(7)": "Contingency plan",
+    "164.310(a)(1)": "Facility access controls",
+    "164.312(a)(1)": "Access control",
+    "164.312(b)": "Audit controls",
+    "164.312(c)(1)": "Integrity",
+    "164.312(d)": "Person or entity authentication",
+    "164.312(e)(1)": "Transmission security",
+    "proposed-asset-inventory": "Technology asset inventory",
+}
+
+NIS2_ARTICLE = {
+    "a": "Policies on risk analysis and information system security",
+    "b": "Incident handling",
+    "c": "Business continuity, backup, and crisis management",
+    "d": "Supply-chain security",
+    "e": "Security in acquisition, development, and maintenance",
+    "f": "Assess the effectiveness of the measures",
+    "g": "Basic cyber hygiene and cybersecurity training",
+    "h": "Cryptography and encryption",
+    "i": "Human-resources security, access control, and asset management",
+    "j": "Multi-factor authentication and secured communications",
+}
+
+NIS2_ANNEX = {
+    "1": "Policy on the security of network and information systems",
+    "2": "Risk management policy",
+    "3": "Incident handling",
+    "4": "Business continuity and crisis management",
+    "5": "Supply chain security",
+    "6": "Acquisition, development, and maintenance",
+    "7": "Assessing the effectiveness of the measures",
+    "8": "Basic cyber hygiene and training",
+    "9": "Cryptography",
+    "10": "Human resources security",
+    "11": "Access control",
+    "12": "Asset management",
+    "13": "Environmental and physical security",
+}
+
+DISA_GROUPS = {
+    "CAT-I": "CAT I",
+    "CAT-II": "CAT II",
+    "CAT-III": "CAT III",
+    "unassigned": "Severity not taken from a STIG rule",
+}
+
+GROUPS = {
+    "cis": CIS_GROUPS,
+    "nist": NIST_GROUPS,
+    "pci": PCI_GROUPS,
+    "hipaa": HIPAA_GROUPS,
+    "disa": DISA_GROUPS,
+}
+
+
+def classify(framework, version, policy_id):
+    """File one check under the parent framework's own group names.
+
+    The group names are the publisher's. Which of our checks sits in which
+    group is this collection's placement, except a DISA row whose
+    category_source is stig and whose reference is a rule id from that guide.
+    """
+    if framework == "cis":
+        return _meta("cis", _cis_group(policy_id))
+    if framework == "nist":
+        return _meta("nist", _nist_group(policy_id))
+    if framework == "pci":
+        return _meta("pci", _pci_group(policy_id))
+    if framework == "hipaa":
+        return _meta("hipaa", _hipaa_group(policy_id))
+    if framework == "nis2":
+        group_id, title = _nis2_group(policy_id, version)
+        return group_id, title, "catalog", ""
+    if framework == "disa":
+        return _disa_group(policy_id)
+    raise KeyError(framework)
+
+
+def _meta(framework, group_id):
+    return group_id, GROUPS[framework][group_id], "catalog", ""
+
+
+def _cis_group(policy_id):
+    if policy_id == "govern_function":
+        return "govern"
+    if policy_id == "wireless":
+        return "1"
+    if policy_id in ("sudo_installed", "telnet_absent", "rsh_absent", "aide_installed") or policy_id.endswith("_package"):
+        return "2"
+    if policy_id in (
+        "uid0_only_root", "no_empty_password", "pam_minlen", "pam_remember", "pam_no_nullok",
+        "pass_max_days", "pass_min_days", "pass_warn_age", "account_review",
+    ):
+        return "5"
+    if policy_id in (
+        "ssh_root_login", "ssh_password_auth", "ssh_empty_passwords", "ssh_host_based",
+        "sudo_use_pty", "sudo_logfile", "sudoers_mode",
+    ):
+        return "6"
+    if policy_id in ("audit_time_change", "audit_identity", "audit_sudoers", "logging_service", "time_sync"):
+        return "8"
+    return "4"
+
+
+def _nist_group(policy_id):
+    manuals = {
+        "program_management": "PM", "planning": "PL", "personnel": "PS", "assessment": "CA",
+        "risk": "RA", "supply_chain": "SR", "incident_response": "IR", "maintenance": "MA",
+        "media": "MP", "physical": "PE", "awareness": "AT", "contingency": "CP",
+    }
+    if policy_id in manuals:
+        return manuals[policy_id]
+    if policy_id == "software_update_integrity":
+        return "SA"
+    if policy_id in ("unattended_upgrades", "aide_installed", "kernel_aslr", "kernel_suid_dump"):
+        return "SI"
+    if policy_id.startswith("audit_") or policy_id in ("logging_service", "time_sync"):
+        return "AU"
+    if policy_id == "firewall_default" or policy_id.startswith("net_") or policy_id in ("ssh_weak_ciphers", "ssh_weak_macs"):
+        return "SC"
+    if policy_id.startswith("ssh_") or policy_id.startswith("pam_") or policy_id.startswith("pass_") or policy_id in ("uid0_only_root", "no_empty_password"):
+        return "IA"
+    if (
+        policy_id.startswith("module_") or policy_id.endswith("_separate") or policy_id.endswith("_package")
+        or policy_id.endswith("_process") or policy_id in (
+            "telnet_absent", "rsh_absent", "sudo_installed", "umask_restrictive", "tmp_sticky",
+            "issue_banner", "issue_net_banner",
+        )
+    ):
+        return "CM"
+    return "AC"
+
+
+def _pci_group(policy_id):
+    if policy_id == "firewall_default":
+        return "1"
+    if policy_id == "card_data_storage":
+        return "3"
+    if policy_id in ("ssh_weak_ciphers", "ssh_weak_macs"):
+        return "4"
+    if policy_id in ("sudo_use_pty", "sudo_logfile", "sudoers_mode", "sudo_installed"):
+        return "7"
+    if policy_id.startswith("ssh_") or policy_id.startswith("pam_") or policy_id.startswith("pass_") or policy_id in ("uid0_only_root", "no_empty_password"):
+        return "8"
+    if policy_id.startswith("audit_") or policy_id in ("logging_service", "time_sync"):
+        return "10"
+    if policy_id == "quarterly_scan":
+        return "11"
+    if policy_id in ("policy_program", "vendor_accounts", "targeted_risk_analysis"):
+        return "12"
+    return "2"
+
+
+def _hipaa_group(policy_id):
+    if policy_id in ("workforce_clearance", "access_termination_24h"):
+        return "164.308(a)(3)"
+    if policy_id == "restore_72h":
+        return "164.308(a)(7)"
+    if policy_id == "asset_inventory_annual":
+        return "proposed-asset-inventory"
+    if policy_id == "facility_access":
+        return "164.310(a)(1)"
+    if policy_id in ("logging_service", "time_sync"):
+        return "164.312(b)"
+    if policy_id == "kernel_aslr":
+        return "164.312(c)(1)"
+    if policy_id in ("uid0_only_root", "no_empty_password", "pam_minlen", "ssh_password_auth", "ssh_empty_passwords"):
+        return "164.312(d)"
+    if policy_id in ("firewall_default", "transmission_policy", "net_ipv4_ip_forward"):
+        return "164.312(e)(1)"
+    return "164.312(a)(1)"
+
+
+def _nis2_group(policy_id, version):
+    article = {
+        "risk_management": "a",
+        "incident_handling": "b",
+        "significant_incident": "b",
+        "continuity": "c",
+        "supply_chain": "d",
+        "unattended_upgrades": "e",
+        "training": "g",
+        "logging_service": "b",
+        "time_sync": "g",
+        "firewall_default": "g",
+        "net_ipv4_ip_forward": "g",
+        "kernel_aslr": "g",
+        "hr_security": "i",
+        "uid0_only_root": "i",
+        "no_empty_password": "i",
+        "pam_minlen": "i",
+        "ssh_root_login": "j",
+        "ssh_password_auth": "j",
+        "ssh_empty_passwords": "j",
+        "ssh_max_auth_tries": "j",
+    }[policy_id]
+    if version == "2024-2690":
+        section = {"a": "2", "b": "3", "c": "4", "d": "5", "e": "6", "g": "8", "i": "11", "j": "11"}[article]
+        return section, NIS2_ANNEX[section]
+    return article, NIS2_ARTICLE[article]
+
+
+def _disa_group(policy_id):
+    if policy_id == "telnet_absent":
+        return "CAT-I", "CAT I", "stig", "V-270647"
+    return "unassigned", DISA_GROUPS["unassigned"], "catalog", ""
+
+
 def yaml_quote(value):
     text = str(value)
     if text == "" or any(ch in text for ch in ":#{}[]&*!|>'\"%@` ") or text.lower() in ("yes", "no", "true", "false"):
@@ -172,7 +442,7 @@ def yaml_quote(value):
 
 def dump(policy):
     lines = []
-    for key in ("id", "framework", "version", "title", "check", "key", "path", "package", "module", "needle", "bucket", "desired", "names", "mapped", "compare", "nonzero"):
+    for key in ("id", "framework", "version", "category", "category_title", "category_source", "reference", "title", "check", "key", "path", "package", "module", "needle", "bucket", "desired", "names", "mapped", "compare", "nonzero"):
         if key not in policy:
             continue
         value = policy[key]
@@ -186,7 +456,19 @@ def dump(policy):
 
 
 def add(bucket, framework, version, policy_id, title, check, extra, mapped=False):
-    policy = {"id": policy_id, "framework": framework, "version": version, "title": title, "check": check}
+    category, category_title, source, reference = classify(framework, version, policy_id)
+    policy = {
+        "id": policy_id,
+        "framework": framework,
+        "version": version,
+        "category": category,
+        "category_title": category_title,
+        "category_source": source,
+        "title": title,
+        "check": check,
+    }
+    if reference:
+        policy["reference"] = reference
     policy.update(extra)
     if mapped:
         policy["mapped"] = "yes"

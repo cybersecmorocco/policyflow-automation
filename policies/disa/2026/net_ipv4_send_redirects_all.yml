@@ -1,6 +1,9 @@
 id: net_ipv4_send_redirects_all
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The host does not send ICMP redirects on all interfaces"
 check: sysctl
 key: net.ipv4.conf.all.send_redirects

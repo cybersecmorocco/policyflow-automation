@@ -1,6 +1,9 @@
 id: risk_management
 framework: nis2
 version: 2024-2690
+category: 2
+category_title: "Risk management policy"
+category_source: catalog
 title: "The risk-management process is outside a host read"
 check: manual
 desired: "not measurable on the host"

@@ -1,6 +1,9 @@
 id: audit_time_change
 framework: nist
 version: 5.1.1
+category: AU
+category_title: "Audit and Accountability"
+category_source: catalog
 title: "Audit rules watch changes to the system time"
 check: audit_rule
 needle: time-change

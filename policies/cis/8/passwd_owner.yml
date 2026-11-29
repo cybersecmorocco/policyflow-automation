@@ -1,6 +1,9 @@
 id: passwd_owner
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "/etc/passwd is owned by root"
 check: owner
 path: /etc/passwd

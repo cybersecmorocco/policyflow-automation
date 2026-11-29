@@ -1,6 +1,9 @@
 id: passwd_owner
 framework: nist
 version: 5.1.1
+category: AC
+category_title: "Access Control"
+category_source: catalog
 title: "/etc/passwd is owned by root"
 check: owner
 path: /etc/passwd

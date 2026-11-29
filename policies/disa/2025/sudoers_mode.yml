@@ -1,6 +1,9 @@
 id: sudoers_mode
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "/etc/sudoers is not writable by group or other"
 check: mode
 path: /etc/sudoers

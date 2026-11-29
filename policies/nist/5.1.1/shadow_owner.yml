@@ -1,6 +1,9 @@
 id: shadow_owner
 framework: nist
 version: 5.1.1
+category: AC
+category_title: "Access Control"
+category_source: catalog
 title: "/etc/shadow is owned by root"
 check: owner
 path: /etc/shadow

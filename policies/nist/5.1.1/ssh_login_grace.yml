@@ -1,6 +1,9 @@
 id: ssh_login_grace
 framework: nist
 version: 5.1.1
+category: IA
+category_title: "Identification and Authentication"
+category_source: catalog
 title: "SSH limits the login grace time"
 check: sshd_max
 key: logingracetime

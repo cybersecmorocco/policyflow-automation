@@ -1,6 +1,9 @@
 id: net_ipv4_log_martians_all
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The host logs impossible IPv4 addresses on all interfaces"
 check: sysctl
 key: net.ipv4.conf.all.log_martians

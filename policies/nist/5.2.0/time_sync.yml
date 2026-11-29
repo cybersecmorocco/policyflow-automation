@@ -1,6 +1,9 @@
 id: time_sync
 framework: nist
 version: 5.2.0
+category: AU
+category_title: "Audit and Accountability"
+category_source: catalog
 title: "A time synchronization service is running"
 check: process
 desired: running

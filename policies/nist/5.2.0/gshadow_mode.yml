@@ -1,6 +1,9 @@
 id: gshadow_mode
 framework: nist
 version: 5.2.0
+category: AC
+category_title: "Access Control"
+category_source: catalog
 title: "/etc/gshadow is readable only by root"
 check: mode
 path: /etc/gshadow

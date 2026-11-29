@@ -1,6 +1,9 @@
 id: audit_time_change
 framework: cis
 version: 8.1
+category: 8
+category_title: "Audit Log Management"
+category_source: catalog
 title: "Audit rules watch changes to the system time"
 check: audit_rule
 needle: time-change

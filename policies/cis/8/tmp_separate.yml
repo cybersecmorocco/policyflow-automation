@@ -1,6 +1,9 @@
 id: tmp_separate
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "/tmp is a separate filesystem"
 check: separate_mount
 path: /tmp

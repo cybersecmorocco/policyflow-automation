@@ -58,6 +58,32 @@ def count_results(findings):
     return passed, failed, waived, score
 
 
+def category_rows(hosts):
+    grouped = {}
+    for finding in findings_of(hosts):
+        names = finding.get("frameworks") or ["rule"]
+        framework = str(names[0])
+        category = str(finding.get("category") or "")
+        title = str(finding.get("category_title") or category or "Uncategorized")
+        key = (framework.lower(), category)
+        bucket = grouped.setdefault(key, {"framework": framework, "category": category, "title": title, "findings": []})
+        bucket["findings"].append(finding)
+    rows = []
+    for key in sorted(grouped):
+        item = grouped[key]
+        automated = [row for row in item["findings"] if row.get("result") in ("pass", "fail")]
+        passed, failed, waived, score = count_results(automated) if automated else (0, 0, len(item["findings"]), 0)
+        rows.append({
+            "framework": item["framework"],
+            "category": item["category"],
+            "title": item["title"],
+            "passed": passed,
+            "failed": failed,
+            "score": score,
+        })
+    return rows
+
+
 def framework_score(hosts, framework):
     matched = []
     for finding in findings_of(hosts):
@@ -200,6 +226,31 @@ class Document(object):
                 self.y -= 56
         self.y -= 56
 
+    def category_block(self, hosts):
+        rows = category_rows(hosts)
+        if not rows:
+            return
+        self.need(70)
+        page = self.page()
+        page.text("F2", 12, 36, self.y, "Categories", INK)
+        self.y -= 18
+        page.fill(NAVY, 36, self.y - 6, 540, 20)
+        for left, label in ((44, "Framework"), (120, "Category"), (390, "Pass"), (445, "Fail"), (500, "Score")):
+            page.text("F1", 8, left, self.y, label, WHITE)
+        self.y -= 24
+        for row in rows:
+            self.need(20)
+            page = self.page()
+            page.fill((0.985, 0.985, 0.98), 36, self.y - 4, 540, 18)
+            page.text("F1", 8, 44, self.y, clip(row["framework"], 12), MUTED)
+            label = row["category"] + " " + row["title"]
+            page.text("F1", 8, 120, self.y, clip(label.strip(), 42), INK)
+            page.text("F1", 8, 390, self.y, str(row["passed"]), PASS)
+            page.text("F1", 8, 445, self.y, str(row["failed"]), FAIL)
+            page.text("F1", 8, 500, self.y, str(row["score"]), INK)
+            self.y -= 20
+        self.y -= 12
+
     def host_summary(self, hosts):
         self.need(70)
         page = self.page()
@@ -231,7 +282,7 @@ class Document(object):
             self.need(22)
             page = self.page()
             page.fill(NAVY, 36, self.y - 4, 540, 18)
-            for left, label in ((44, "Check"), (160, "Framework"), (250, "Result"), (320, "Expected"), (450, "Actual")):
+            for left, label in ((44, "Check"), (145, "Category"), (270, "Result"), (330, "Expected"), (450, "Actual")):
                 page.text("F1", 7, left, self.y, label, WHITE)
             self.y -= 22
             for index, finding in enumerate(host.get("findings") or []):
@@ -239,14 +290,12 @@ class Document(object):
                 page = self.page()
                 if index % 2 == 0:
                     page.fill((0.985, 0.985, 0.98), 36, self.y - 4, 540, 20)
-                names = [name for name in (finding.get("frameworks") or []) if str(name).lower() in self.selected]
-                framework = ", ".join(names) if names else "rule"
-                page.text("F1", 8, 44, self.y, clip(finding.get("name"), 18), INK)
-                page.text("F1", 7, 160, self.y, clip(framework, 16), MUTED)
+                page.text("F1", 8, 44, self.y, clip(finding.get("name"), 16), INK)
+                page.text("F1", 7, 145, self.y, clip(finding.get("category_title") or finding.get("category") or "rule", 20), MUTED)
                 color = result_color(finding.get("result"))
-                page.fill(color, 250, self.y - 3, 46, 13)
-                page.text("F1", 7, 256, self.y, clip(finding.get("result"), 8), WHITE)
-                page.text("F1", 7, 320, self.y, clip(finding.get("desired"), 20), MUTED)
+                page.fill(color, 270, self.y - 3, 46, 13)
+                page.text("F1", 7, 276, self.y, clip(finding.get("result"), 8), WHITE)
+                page.text("F1", 7, 330, self.y, clip(finding.get("desired"), 18), MUTED)
                 page.text("F1", 7, 450, self.y, clip(finding.get("observed"), 22), INK)
                 self.y -= 20
 
@@ -259,6 +308,7 @@ def draw_dashboard(hosts, detail, frameworks):
     document.header(hosts, detail)
     document.score_block(hosts)
     document.framework_block(hosts, frameworks)
+    document.category_block(hosts)
     document.host_summary(hosts)
     if detail == "full":
         document.detail_tables(hosts)

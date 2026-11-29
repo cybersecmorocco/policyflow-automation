@@ -1,6 +1,9 @@
 id: pass_warn_age
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Users are warned before a password expires"
 check: login_min
 key: PASS_WARN_AGE

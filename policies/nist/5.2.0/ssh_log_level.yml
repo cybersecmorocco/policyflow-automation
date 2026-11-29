@@ -1,6 +1,9 @@
 id: ssh_log_level
 framework: nist
 version: 5.2.0
+category: IA
+category_title: "Identification and Authentication"
+category_source: catalog
 title: "SSH logs at info or verbose"
 check: sshd_choice
 key: loglevel

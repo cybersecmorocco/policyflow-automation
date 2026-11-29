@@ -1,6 +1,9 @@
 id: issue_banner
 framework: nist
 version: 5.2.0
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "A local login banner file is present"
 check: file_nonempty
 path: /etc/issue

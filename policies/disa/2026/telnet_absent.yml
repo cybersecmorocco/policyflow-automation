@@ -1,6 +1,10 @@
 id: telnet_absent
 framework: disa
 version: 2026
+category: CAT-I
+category_title: "CAT I"
+category_source: stig
+reference: V-270647
 title: "The telnet client is not installed"
 check: package
 package: telnet

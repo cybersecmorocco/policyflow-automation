@@ -1,6 +1,9 @@
 id: physical
 framework: nist
 version: 5.1.1
+category: PE
+category_title: "Physical and Environmental Protection"
+category_source: catalog
 title: "PE family controls are an organization review, not a host read"
 check: manual
 desired: "not measurable on the host"

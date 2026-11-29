@@ -1,6 +1,9 @@
 id: umask_restrictive
 framework: nist
 version: 5.2.0
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "New files are not readable by every account"
 check: umask_min
 desired: 027

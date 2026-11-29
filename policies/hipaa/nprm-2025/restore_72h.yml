@@ -1,6 +1,9 @@
 id: restore_72h
 framework: hipaa
 version: nprm-2025
+category: 164.308(a)(7)
+category_title: "Contingency plan"
+category_source: catalog
 title: "The 2025 proposal asks for restoration within 72 hours"
 check: manual
 desired: "not measurable on the host"

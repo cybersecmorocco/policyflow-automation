@@ -1,6 +1,9 @@
 id: rpcbind_process
 framework: nist
 version: 5.2.0
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The RPC bind service is not running"
 check: process
 desired: "not running"

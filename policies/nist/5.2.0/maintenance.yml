@@ -1,6 +1,9 @@
 id: maintenance
 framework: nist
 version: 5.2.0
+category: MA
+category_title: Maintenance
+category_source: catalog
 title: "MA family controls are an organization review, not a host read"
 check: manual
 desired: "not measurable on the host"

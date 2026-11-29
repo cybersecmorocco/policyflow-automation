@@ -1,6 +1,9 @@
 id: pass_max_days
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Passwords expire within a year"
 check: login_max
 key: PASS_MAX_DAYS

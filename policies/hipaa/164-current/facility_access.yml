@@ -1,6 +1,9 @@
 id: facility_access
 framework: hipaa
 version: 164-current
+category: 164.310(a)(1)
+category_title: "Facility access controls"
+category_source: catalog
 title: "Facility access is outside a host read"
 check: manual
 desired: "not measurable on the host"

@@ -1,6 +1,9 @@
 id: sudoers_mode
 framework: pci
 version: 4.0.1
+category: 7
+category_title: "Restrict access by business need to know"
+category_source: catalog
 title: "/etc/sudoers is not writable by group or other"
 check: mode
 path: /etc/sudoers

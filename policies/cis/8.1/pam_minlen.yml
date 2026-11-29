@@ -1,6 +1,9 @@
 id: pam_minlen
 framework: cis
 version: 8.1
+category: 5
+category_title: "Account Management"
+category_source: catalog
 title: "Passwords have a minimum length"
 check: pam_min
 key: minlen

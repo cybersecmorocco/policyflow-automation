@@ -1,6 +1,9 @@
 id: aide_installed
 framework: nist
 version: 5.2.0
+category: SI
+category_title: "System and Information Integrity"
+category_source: catalog
 title: "File integrity software is installed"
 check: package
 package: aide

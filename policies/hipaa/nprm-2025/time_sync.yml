@@ -1,6 +1,9 @@
 id: time_sync
 framework: hipaa
 version: nprm-2025
+category: 164.312(b)
+category_title: "Audit controls"
+category_source: catalog
 title: "A time synchronization service is running"
 check: process
 desired: running

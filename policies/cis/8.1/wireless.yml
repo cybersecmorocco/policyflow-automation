@@ -1,6 +1,9 @@
 id: wireless
 framework: cis
 version: 8.1
+category: 1
+category_title: "Inventory and Control of Enterprise Assets"
+category_source: catalog
 title: "Wireless interfaces are a hardware review"
 check: manual
 desired: "not measurable on the host"

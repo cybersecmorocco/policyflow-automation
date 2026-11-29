@@ -1,6 +1,9 @@
 id: pam_minlen
 framework: hipaa
 version: nprm-2025
+category: 164.312(d)
+category_title: "Person or entity authentication"
+category_source: catalog
 title: "Passwords have a minimum length"
 check: pam_min
 key: minlen

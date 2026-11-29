@@ -1,6 +1,9 @@
 id: ssh_weak_macs
 framework: nist
 version: 5.1.1
+category: SC
+category_title: "System and Communications Protection"
+category_source: catalog
 title: "SSH does not offer weak MAC algorithms"
 check: ssh_banned
 key: macs

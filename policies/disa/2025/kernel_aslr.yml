@@ -1,6 +1,9 @@
 id: kernel_aslr
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The host randomizes process address space"
 check: sysctl
 key: kernel.randomize_va_space

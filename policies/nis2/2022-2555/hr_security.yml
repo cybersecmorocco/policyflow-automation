@@ -1,6 +1,9 @@
 id: hr_security
 framework: nis2
 version: 2022-2555
+category: i
+category_title: "Human-resources security, access control, and asset management"
+category_source: catalog
 title: "Personnel security is outside a host read"
 check: manual
 desired: "not measurable on the host"

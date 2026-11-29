@@ -1,6 +1,9 @@
 id: contingency
 framework: nist
 version: 5.1.1
+category: CP
+category_title: "Contingency Planning"
+category_source: catalog
 title: "CP family controls are an organization review, not a host read"
 check: manual
 desired: "not measurable on the host"

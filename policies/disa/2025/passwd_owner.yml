@@ -1,6 +1,9 @@
 id: passwd_owner
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "/etc/passwd is owned by root"
 check: owner
 path: /etc/passwd

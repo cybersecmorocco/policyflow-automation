@@ -1,6 +1,9 @@
 id: ssh_weak_ciphers
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "SSH does not offer weak ciphers"
 check: ssh_banned
 key: ciphers

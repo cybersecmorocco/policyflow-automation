@@ -1,6 +1,9 @@
 id: targeted_risk_analysis
 framework: pci
 version: 4.0.1
+category: 12
+category_title: "Support information security with organizational policies and programs"
+category_source: catalog
 title: "A targeted risk analysis required by v4.0.1 is outside a host read"
 check: manual
 desired: "not measurable on the host"

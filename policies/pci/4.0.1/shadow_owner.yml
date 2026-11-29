@@ -1,6 +1,9 @@
 id: shadow_owner
 framework: pci
 version: 4.0.1
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "/etc/shadow is owned by root"
 check: owner
 path: /etc/shadow

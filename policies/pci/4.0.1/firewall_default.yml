@@ -1,6 +1,9 @@
 id: firewall_default
 framework: pci
 version: 4.0.1
+category: 1
+category_title: "Install and maintain network security controls"
+category_source: catalog
 title: "The host firewall drops traffic that is not allowed"
 check: firewall_default
 desired: drop

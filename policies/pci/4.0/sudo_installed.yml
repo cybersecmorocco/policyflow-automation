@@ -1,6 +1,9 @@
 id: sudo_installed
 framework: pci
 version: 4.0
+category: 7
+category_title: "Restrict access by business need to know"
+category_source: catalog
 title: "Privilege changes go through sudo"
 check: package
 package: sudo

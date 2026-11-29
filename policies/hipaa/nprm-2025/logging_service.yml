@@ -1,6 +1,9 @@
 id: logging_service
 framework: hipaa
 version: nprm-2025
+category: 164.312(b)
+category_title: "Audit controls"
+category_source: catalog
 title: "A logging or audit service is running"
 check: process
 desired: running

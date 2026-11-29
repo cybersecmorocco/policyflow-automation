@@ -1,6 +1,9 @@
 id: pam_no_nullok
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "PAM does not accept a null password"
 check: text_avoids
 needle: nullok

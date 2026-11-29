@@ -1,6 +1,9 @@
 id: group_mode
 framework: cis
 version: 8.1
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "/etc/group is not writable by group or other"
 check: mode
 path: /etc/group

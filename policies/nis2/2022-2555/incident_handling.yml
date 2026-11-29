@@ -1,6 +1,9 @@
 id: incident_handling
 framework: nis2
 version: 2022-2555
+category: b
+category_title: "Incident handling"
+category_source: catalog
 title: "The incident-handling process is outside a host read"
 check: manual
 desired: "not measurable on the host"

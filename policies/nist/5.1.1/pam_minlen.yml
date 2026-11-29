@@ -1,6 +1,9 @@
 id: pam_minlen
 framework: nist
 version: 5.1.1
+category: IA
+category_title: "Identification and Authentication"
+category_source: catalog
 title: "Passwords have a minimum length"
 check: pam_min
 key: minlen

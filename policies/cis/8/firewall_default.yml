@@ -1,6 +1,9 @@
 id: firewall_default
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "The host firewall drops traffic that is not allowed"
 check: firewall_default
 desired: drop

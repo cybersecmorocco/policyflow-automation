@@ -10,6 +10,15 @@
     fail_msg: "Unknown framework {{ item }}. Use cis, disa, nist, pci, hipaa, or nis2."
   loop: "{{ frameworks.keys() | list if frameworks is mapping else frameworks }}"
 
+- name: Accept a category filter when one is set
+  ansible.builtin.assert:
+    that:
+      - item in ['cis', 'disa', 'nist', 'pci', 'hipaa', 'nis2']
+      - categories[item] | length > 0
+    fail_msg: "A category filter needs a known framework and at least one category id."
+  loop: "{{ categories.keys() | list }}"
+  when: categories is defined
+
 - name: Accept summary or full report detail
   ansible.builtin.assert:
     that:

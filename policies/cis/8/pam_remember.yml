@@ -1,6 +1,9 @@
 id: pam_remember
 framework: cis
 version: 8
+category: 5
+category_title: "Account Management"
+category_source: catalog
 title: "Previous passwords are remembered"
 check: text_contains
 needle: remember=

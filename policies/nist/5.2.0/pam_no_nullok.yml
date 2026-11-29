@@ -1,6 +1,9 @@
 id: pam_no_nullok
 framework: nist
 version: 5.2.0
+category: IA
+category_title: "Identification and Authentication"
+category_source: catalog
 title: "PAM does not accept a null password"
 check: text_avoids
 needle: nullok

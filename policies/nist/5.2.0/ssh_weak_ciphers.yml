@@ -1,6 +1,9 @@
 id: ssh_weak_ciphers
 framework: nist
 version: 5.2.0
+category: SC
+category_title: "System and Communications Protection"
+category_source: catalog
 title: "SSH does not offer weak ciphers"
 check: ssh_banned
 key: ciphers

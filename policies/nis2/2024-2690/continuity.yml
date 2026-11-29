@@ -1,6 +1,9 @@
 id: continuity
 framework: nis2
 version: 2024-2690
+category: 4
+category_title: "Business continuity and crisis management"
+category_source: catalog
 title: "Business continuity plans are outside a host read"
 check: manual
 desired: "not measurable on the host"

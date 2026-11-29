@@ -1,6 +1,9 @@
 id: transmission_policy
 framework: hipaa
 version: 164-current
+category: 164.312(e)(1)
+category_title: "Transmission security"
+category_source: catalog
 title: "The transmission policy document is outside a host read"
 check: manual
 desired: "not measurable on the host"

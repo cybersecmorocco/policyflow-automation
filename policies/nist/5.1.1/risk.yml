@@ -1,6 +1,9 @@
 id: risk
 framework: nist
 version: 5.1.1
+category: RA
+category_title: "Risk Assessment"
+category_source: catalog
 title: "RA family controls are an organization review, not a host read"
 check: manual
 desired: "not measurable on the host"

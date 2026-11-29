@@ -1,6 +1,9 @@
 id: avahi_package
 framework: pci
 version: 4.0
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The multicast DNS service package is absent"
 check: package
 package: avahi-daemon

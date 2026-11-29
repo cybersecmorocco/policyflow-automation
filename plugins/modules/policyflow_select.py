@@ -18,6 +18,10 @@ options:
     description: JSON object of framework name to version, or a JSON list of names.
     required: true
     type: str
+  categories:
+    description: Optional JSON object of framework name to category ids. A missing framework keeps every category.
+    type: str
+    default: "{}"
 """
 
 SUPPORTED = {
@@ -47,10 +51,14 @@ def main():
         argument_spec=dict(
             root=dict(type="path", required=True),
             frameworks=dict(type="str", required=True),
+            categories=dict(type="str", default="{}"),
         ),
         supports_check_mode=True,
     )
     chosen = selection(json.loads(module.params["frameworks"]))
+    categories = json.loads(module.params["categories"] or "{}")
+    if not isinstance(categories, dict):
+        module.fail_json(msg="categories must be a JSON object of framework to category ids.")
     policies = []
     root = module.params["root"]
     for framework, version in chosen.items():
@@ -67,6 +75,20 @@ def main():
             path = os.path.join(folder, name)
             with open(path, "r", encoding="utf-8") as handle:
                 policies.append(yaml.safe_load(handle))
+    if categories:
+        present = {}
+        for policy in policies:
+            present.setdefault(str(policy.get("framework")), set()).add(str(policy.get("category")))
+        for framework, wanted in categories.items():
+            if framework not in chosen:
+                module.fail_json(msg="Category filter names %s, which is not selected." % framework)
+            if not isinstance(wanted, list) or not wanted:
+                module.fail_json(msg="Category filter for %s must be a non-empty list." % framework)
+            unknown = [str(item) for item in wanted if str(item) not in present.get(framework, set())]
+            if unknown:
+                module.fail_json(msg="%s has no category %s. Use %s." % (framework, ", ".join(unknown), ", ".join(sorted(present.get(framework, set())))))
+        allowed = {str(framework): set(str(item) for item in wanted) for framework, wanted in categories.items()}
+        policies = [policy for policy in policies if str(policy.get("framework")) not in allowed or str(policy.get("category")) in allowed[str(policy.get("framework"))]]
     module.exit_json(changed=False, policies=policies, versions=chosen)
 
 

@@ -1,6 +1,9 @@
 id: uid0_only_root
 framework: nis2
 version: 2024-2690
+category: 11
+category_title: "Access control"
+category_source: catalog
 title: "Only root has user id 0"
 check: uid0_only_root
 desired: root

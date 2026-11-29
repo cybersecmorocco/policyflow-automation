@@ -1,6 +1,9 @@
 id: supply_chain
 framework: nist
 version: 5.1.1
+category: SR
+category_title: "Supply Chain Risk Management"
+category_source: catalog
 title: "SR family controls are an organization review, not a host read"
 check: manual
 desired: "not measurable on the host"

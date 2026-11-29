@@ -1,6 +1,9 @@
 id: passwd_mode
 framework: nist
 version: 5.2.0
+category: AC
+category_title: "Access Control"
+category_source: catalog
 title: "/etc/passwd is not writable by group or other"
 check: mode
 path: /etc/passwd

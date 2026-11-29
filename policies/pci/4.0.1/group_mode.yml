@@ -1,6 +1,9 @@
 id: group_mode
 framework: pci
 version: 4.0.1
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "/etc/group is not writable by group or other"
 check: mode
 path: /etc/group

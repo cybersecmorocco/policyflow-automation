@@ -1,6 +1,9 @@
 id: firewall_default
 framework: hipaa
 version: 164-current
+category: 164.312(e)(1)
+category_title: "Transmission security"
+category_source: catalog
 title: "The host firewall drops traffic that is not allowed"
 check: firewall_default
 desired: drop

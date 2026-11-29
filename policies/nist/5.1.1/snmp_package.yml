@@ -1,6 +1,9 @@
 id: snmp_package
 framework: nist
 version: 5.1.1
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The SNMP service package is absent"
 check: package
 package: snmpd

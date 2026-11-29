@@ -1,6 +1,9 @@
 id: tmp_sticky
 framework: pci
 version: 4.0
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "/tmp has the sticky bit"
 check: sticky
 path: /tmp

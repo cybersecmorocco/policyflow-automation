@@ -1,6 +1,9 @@
 id: snmp_package
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The SNMP service package is absent"
 check: package
 package: snmpd

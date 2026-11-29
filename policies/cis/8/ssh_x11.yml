@@ -1,6 +1,9 @@
 id: ssh_x11
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "SSH does not forward X11"
 check: sshd
 key: x11forwarding

@@ -1,6 +1,9 @@
 id: umask_restrictive
 framework: pci
 version: 4.0
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "New files are not readable by every account"
 check: umask_min
 desired: 027

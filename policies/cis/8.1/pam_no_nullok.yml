@@ -1,6 +1,9 @@
 id: pam_no_nullok
 framework: cis
 version: 8.1
+category: 5
+category_title: "Account Management"
+category_source: catalog
 title: "PAM does not accept a null password"
 check: text_avoids
 needle: nullok

@@ -1,6 +1,9 @@
 id: uid0_only_root
 framework: nis2
 version: 2022-2555
+category: i
+category_title: "Human-resources security, access control, and asset management"
+category_source: catalog
 title: "Only root has user id 0"
 check: uid0_only_root
 desired: root

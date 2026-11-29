@@ -1,6 +1,9 @@
 id: pass_max_days
 framework: cis
 version: 8
+category: 5
+category_title: "Account Management"
+category_source: catalog
 title: "Passwords expire within a year"
 check: login_max
 key: PASS_MAX_DAYS

@@ -1,6 +1,9 @@
 id: uid0_only_root
 framework: pci
 version: 4.0
+category: 8
+category_title: "Identify users and authenticate access"
+category_source: catalog
 title: "Only root has user id 0"
 check: uid0_only_root
 desired: root

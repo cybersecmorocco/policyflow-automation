@@ -1,6 +1,9 @@
 id: passwd_owner
 framework: hipaa
 version: nprm-2025
+category: 164.312(a)(1)
+category_title: "Access control"
+category_source: catalog
 title: "/etc/passwd is owned by root"
 check: owner
 path: /etc/passwd

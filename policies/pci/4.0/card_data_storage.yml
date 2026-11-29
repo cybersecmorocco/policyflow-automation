@@ -1,6 +1,9 @@
 id: card_data_storage
 framework: pci
 version: 4.0
+category: 3
+category_title: "Protect stored account data"
+category_source: catalog
 title: "Where card data is stored is an application review"
 check: manual
 desired: "not measurable on the host"

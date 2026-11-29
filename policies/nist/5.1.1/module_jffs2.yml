@@ -1,6 +1,9 @@
 id: module_jffs2
 framework: nist
 version: 5.1.1
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The jffs2 kernel module is disabled"
 check: module_disabled
 module: jffs2

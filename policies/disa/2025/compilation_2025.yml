@@ -1,6 +1,9 @@
 id: compilation_2025
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "This row marks the 2025 STIG compilation"
 check: manual
 desired: "not measurable on the host"

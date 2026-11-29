@@ -1,6 +1,9 @@
 id: sudo_installed
 framework: nist
 version: 5.2.0
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "Privilege changes go through sudo"
 check: package
 package: sudo

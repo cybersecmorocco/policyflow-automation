@@ -1,6 +1,9 @@
 id: logging_service
 framework: nist
 version: 5.2.0
+category: AU
+category_title: "Audit and Accountability"
+category_source: catalog
 title: "A logging or audit service is running"
 check: process
 desired: running

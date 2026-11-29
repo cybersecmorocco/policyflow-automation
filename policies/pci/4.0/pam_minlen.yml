@@ -1,6 +1,9 @@
 id: pam_minlen
 framework: pci
 version: 4.0
+category: 8
+category_title: "Identify users and authenticate access"
+category_source: catalog
 title: "Passwords have a minimum length"
 check: pam_min
 key: minlen

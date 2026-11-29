@@ -1,6 +1,9 @@
 id: sudo_logfile
 framework: cis
 version: 8.1
+category: 6
+category_title: "Access Control Management"
+category_source: catalog
 title: "sudo writes a command log"
 check: text_contains
 needle: logfile

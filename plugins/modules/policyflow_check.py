@@ -211,6 +211,10 @@ def main():
         finding=dict(
             name=params["name"],
             kind=kind,
+            frameworks=["rule"],
+            category="custom",
+            category_title="Custom rule",
+            category_source="catalog",
             result=result,
             desired=desired,
             observed=observed,

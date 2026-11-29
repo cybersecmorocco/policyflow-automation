@@ -1,6 +1,9 @@
 id: pass_max_days
 framework: pci
 version: 4.0
+category: 8
+category_title: "Identify users and authenticate access"
+category_source: catalog
 title: "Passwords expire within a year"
 check: login_max
 key: PASS_MAX_DAYS

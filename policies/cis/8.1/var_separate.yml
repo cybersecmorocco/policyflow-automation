@@ -1,6 +1,9 @@
 id: var_separate
 framework: cis
 version: 8.1
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "/var is a separate filesystem"
 check: separate_mount
 path: /var

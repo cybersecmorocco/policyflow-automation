@@ -1,6 +1,9 @@
 id: ssh_max_auth_tries
 framework: cis
 version: 8.1
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "SSH limits authentication attempts"
 check: sshd_max
 key: maxauthtries

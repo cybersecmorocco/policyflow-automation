@@ -1,6 +1,9 @@
 id: net_ipv4_rp_filter_all
 framework: pci
 version: 4.0
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The host checks the return path of IPv4 packets"
 check: sysctl
 key: net.ipv4.conf.all.rp_filter

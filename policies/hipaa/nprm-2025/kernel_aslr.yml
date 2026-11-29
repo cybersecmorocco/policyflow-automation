@@ -1,6 +1,9 @@
 id: kernel_aslr
 framework: hipaa
 version: nprm-2025
+category: 164.312(c)(1)
+category_title: Integrity
+category_source: catalog
 title: "The host randomizes process address space"
 check: sysctl
 key: kernel.randomize_va_space

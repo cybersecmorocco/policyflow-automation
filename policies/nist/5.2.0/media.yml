@@ -1,6 +1,9 @@
 id: media
 framework: nist
 version: 5.2.0
+category: MP
+category_title: "Media Protection"
+category_source: catalog
 title: "MP family controls are an organization review, not a host read"
 check: manual
 desired: "not measurable on the host"

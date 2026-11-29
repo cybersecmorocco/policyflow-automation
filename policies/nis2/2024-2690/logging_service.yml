@@ -1,6 +1,9 @@
 id: logging_service
 framework: nis2
 version: 2024-2690
+category: 3
+category_title: "Incident handling"
+category_source: catalog
 title: "A logging or audit service is running"
 check: process
 desired: running

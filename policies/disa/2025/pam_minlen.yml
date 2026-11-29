@@ -1,6 +1,9 @@
 id: pam_minlen
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Passwords have a minimum length"
 check: pam_min
 key: minlen

@@ -1,6 +1,9 @@
 id: logging_service
 framework: cis
 version: 8
+category: 8
+category_title: "Audit Log Management"
+category_source: catalog
 title: "A logging or audit service is running"
 check: process
 desired: running

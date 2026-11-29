@@ -1,6 +1,9 @@
 id: net_ipv4_log_martians_default
 framework: pci
 version: 4.0
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The host logs impossible IPv4 addresses by default"
 check: sysctl
 key: net.ipv4.conf.default.log_martians

@@ -1,6 +1,9 @@
 id: sudo_use_pty
 framework: pci
 version: 4.0.1
+category: 7
+category_title: "Restrict access by business need to know"
+category_source: catalog
 title: "sudo runs commands in a pseudo-terminal"
 check: text_contains
 needle: use_pty

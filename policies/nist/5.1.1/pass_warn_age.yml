@@ -1,6 +1,9 @@
 id: pass_warn_age
 framework: nist
 version: 5.1.1
+category: IA
+category_title: "Identification and Authentication"
+category_source: catalog
 title: "Users are warned before a password expires"
 check: login_min
 key: PASS_WARN_AGE

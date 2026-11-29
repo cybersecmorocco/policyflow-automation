@@ -1,6 +1,9 @@
 id: vendor_accounts
 framework: pci
 version: 4.0
+category: 12
+category_title: "Support information security with organizational policies and programs"
+category_source: catalog
 title: "Shared and vendor accounts are an organization review"
 check: manual
 desired: "not measurable on the host"

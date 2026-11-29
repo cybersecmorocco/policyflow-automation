@@ -1,6 +1,9 @@
 id: account_review
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Human review of local accounts is outside a host read"
 check: manual
 desired: "not measurable on the host"

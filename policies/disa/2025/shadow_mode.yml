@@ -1,6 +1,9 @@
 id: shadow_mode
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "/etc/shadow is readable only by root"
 check: mode
 path: /etc/shadow

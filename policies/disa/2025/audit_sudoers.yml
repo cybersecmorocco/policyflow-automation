@@ -1,6 +1,9 @@
 id: audit_sudoers
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Audit rules watch the sudoers file"
 check: audit_rule
 needle: /etc/sudoers

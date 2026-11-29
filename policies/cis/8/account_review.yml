@@ -1,6 +1,9 @@
 id: account_review
 framework: cis
 version: 8
+category: 5
+category_title: "Account Management"
+category_source: catalog
 title: "Human review of local accounts is outside a host read"
 check: manual
 desired: "not measurable on the host"

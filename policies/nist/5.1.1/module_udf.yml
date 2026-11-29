@@ -1,6 +1,9 @@
 id: module_udf
 framework: nist
 version: 5.1.1
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The udf kernel module is disabled"
 check: module_disabled
 module: udf

@@ -1,6 +1,9 @@
 id: ssh_weak_ciphers
 framework: pci
 version: 4.0.1
+category: 4
+category_title: "Protect cardholder data with strong cryptography during transmission"
+category_source: catalog
 title: "SSH does not offer weak ciphers"
 check: ssh_banned
 key: ciphers

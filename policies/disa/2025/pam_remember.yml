@@ -1,6 +1,9 @@
 id: pam_remember
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Previous passwords are remembered"
 check: text_contains
 needle: remember=

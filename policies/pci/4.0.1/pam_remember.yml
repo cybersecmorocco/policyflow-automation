@@ -1,6 +1,9 @@
 id: pam_remember
 framework: pci
 version: 4.0.1
+category: 8
+category_title: "Identify users and authenticate access"
+category_source: catalog
 title: "Previous passwords are remembered"
 check: text_contains
 needle: remember=

@@ -1,6 +1,9 @@
 id: significant_incident
 framework: nis2
 version: 2024-2690
+category: 3
+category_title: "Incident handling"
+category_source: catalog
 title: "Regulation 2024/2690 defines a significant incident outside a host read"
 check: manual
 desired: "not measurable on the host"

@@ -1,6 +1,9 @@
 id: net_ipv6_accept_ra_all
 framework: nist
 version: 5.2.0
+category: SC
+category_title: "System and Communications Protection"
+category_source: catalog
 title: "The host ignores IPv6 router advertisements"
 check: sysctl
 key: net.ipv6.conf.all.accept_ra

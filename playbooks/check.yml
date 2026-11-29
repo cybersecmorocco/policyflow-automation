@@ -15,6 +15,7 @@
       policyflow_select:
         root: "{{ playbook_dir }}/../policies"
         frameworks: "{{ frameworks | to_json }}"
+        categories: "{{ categories | default({}) | to_json }}"
       register: framework_selection
 
     - name: Keep the selected policies
@@ -90,7 +91,7 @@
           {% for machine in report_hosts %}
           host {{ machine.host }}
           {% for finding in machine.findings %}
-          {{ (finding.frameworks | default(['rule'])) | join(',') }}  {{ finding.name }}  {{ finding.result }}  desired={{ finding.desired }}  observed={{ finding.observed }}
+          {{ (finding.frameworks | default(['rule'])) | join(',') }}  {{ finding.version | default('') }}  {{ finding.category | default('') }}  {{ finding.category_title | default('') }}  {{ finding.name }}  {{ finding.result }}  desired={{ finding.desired }}  observed={{ finding.observed }}
           {% endfor %}
           {% endfor %}
 

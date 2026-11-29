@@ -1,6 +1,9 @@
 id: telnet_server_package
 framework: nist
 version: 5.2.0
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The telnet service package is absent"
 check: package
 package: telnetd

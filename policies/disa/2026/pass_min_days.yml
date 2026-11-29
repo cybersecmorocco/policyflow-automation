@@ -1,6 +1,9 @@
 id: pass_min_days
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "A password cannot be changed again immediately"
 check: login_min
 key: PASS_MIN_DAYS

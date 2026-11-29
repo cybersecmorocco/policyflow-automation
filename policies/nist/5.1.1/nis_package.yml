@@ -1,6 +1,9 @@
 id: nis_package
 framework: nist
 version: 5.1.1
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The NIS client package is absent"
 check: package
 package: nis

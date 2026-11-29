@@ -1,6 +1,9 @@
 id: module_usb_storage
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "The usb-storage kernel module is disabled"
 check: module_disabled
 module: usb-storage

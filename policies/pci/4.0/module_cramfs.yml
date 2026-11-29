@@ -1,6 +1,9 @@
 id: module_cramfs
 framework: pci
 version: 4.0
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The cramfs kernel module is disabled"
 check: module_disabled
 module: cramfs

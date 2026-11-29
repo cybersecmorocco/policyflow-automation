@@ -1,6 +1,9 @@
 id: time_sync
 framework: hipaa
 version: 164-current
+category: 164.312(b)
+category_title: "Audit controls"
+category_source: catalog
 title: "A time synchronization service is running"
 check: process
 desired: running

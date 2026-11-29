@@ -1,6 +1,9 @@
 id: audit_time_change
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "Audit rules watch changes to the system time"
 check: audit_rule
 needle: time-change

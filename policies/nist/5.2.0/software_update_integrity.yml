@@ -1,6 +1,9 @@
 id: software_update_integrity
 framework: nist
 version: 5.2.0
+category: SA
+category_title: "System and Services Acquisition"
+category_source: catalog
 title: "Software update integrity from Release 5.2.0 is reviewed outside the host"
 check: manual
 desired: "not measurable on the host"

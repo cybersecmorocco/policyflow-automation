@@ -1,6 +1,9 @@
 id: rpcbind_package
 framework: pci
 version: 4.0.1
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The RPC bind service package is absent"
 check: package
 package: rpcbind

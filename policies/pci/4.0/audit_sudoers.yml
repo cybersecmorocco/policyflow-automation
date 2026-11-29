@@ -1,6 +1,9 @@
 id: audit_sudoers
 framework: pci
 version: 4.0
+category: 10
+category_title: "Log and monitor all access"
+category_source: catalog
 title: "Audit rules watch the sudoers file"
 check: audit_rule
 needle: /etc/sudoers

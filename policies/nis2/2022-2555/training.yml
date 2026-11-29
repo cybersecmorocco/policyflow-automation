@@ -1,6 +1,9 @@
 id: training
 framework: nis2
 version: 2022-2555
+category: g
+category_title: "Basic cyber hygiene and cybersecurity training"
+category_source: catalog
 title: "Security training is outside a host read"
 check: manual
 desired: "not measurable on the host"

@@ -1,6 +1,9 @@
 id: issue_net_banner
 framework: pci
 version: 4.0
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "A network login banner file is present"
 check: file_nonempty
 path: /etc/issue.net

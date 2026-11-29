@@ -1,6 +1,9 @@
 id: pam_remember
 framework: nist
 version: 5.1.1
+category: IA
+category_title: "Identification and Authentication"
+category_source: catalog
 title: "Previous passwords are remembered"
 check: text_contains
 needle: remember=

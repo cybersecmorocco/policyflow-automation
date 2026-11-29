@@ -1,6 +1,9 @@
 id: audit_sudoers
 framework: nist
 version: 5.2.0
+category: AU
+category_title: "Audit and Accountability"
+category_source: catalog
 title: "Audit rules watch the sudoers file"
 check: audit_rule
 needle: /etc/sudoers

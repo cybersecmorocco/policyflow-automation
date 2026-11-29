@@ -1,6 +1,9 @@
 id: sudo_logfile
 framework: nist
 version: 5.1.1
+category: AC
+category_title: "Access Control"
+category_source: catalog
 title: "sudo writes a command log"
 check: text_contains
 needle: logfile

@@ -1,6 +1,9 @@
 id: policy_program
 framework: pci
 version: 4.0
+category: 12
+category_title: "Support information security with organizational policies and programs"
+category_source: catalog
 title: "The written security policy is outside a host read"
 check: manual
 desired: "not measurable on the host"

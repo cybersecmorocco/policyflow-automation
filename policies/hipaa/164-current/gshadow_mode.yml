@@ -1,6 +1,9 @@
 id: gshadow_mode
 framework: hipaa
 version: 164-current
+category: 164.312(a)(1)
+category_title: "Access control"
+category_source: catalog
 title: "/etc/gshadow is readable only by root"
 check: mode
 path: /etc/gshadow

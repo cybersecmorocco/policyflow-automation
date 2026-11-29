@@ -22,8 +22,16 @@ frameworks:
 #     date: 2026-11-01
 #     proof: ticket or file path
 
-# summary: fleet rows. full: one section per machine.
+# summary: fleet rows and category scores. full: one row per check, with its category.
 report_detail: summary
+
+# Omit categories to check every group. A listed framework keeps only those category ids.
+# CIS uses 1-18 and govern. NIST uses family codes such as AC. PCI uses 1-12.
+# HIPAA uses the standard section, such as 164.312(a)(1). NIS2 2024/2690 uses annex
+# sections 1-13. NIS2 2022/2555 uses article letters a-j. DISA uses CAT-I, CAT-II,
+# CAT-III, or unassigned.
+# categories:
+#   cis: ["4", "6", "8"]
 
 # Omit this block and no mail is sent.
 # email:

@@ -1,6 +1,9 @@
 id: cups_process
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "The print service is not running"
 check: process
 desired: "not running"

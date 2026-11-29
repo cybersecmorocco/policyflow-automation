@@ -1,6 +1,9 @@
 id: rsh_absent
 framework: nist
 version: 5.1.1
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "The rsh client is not installed"
 check: package
 package: rsh-client

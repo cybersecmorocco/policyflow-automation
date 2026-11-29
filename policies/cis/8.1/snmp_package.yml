@@ -1,6 +1,9 @@
 id: snmp_package
 framework: cis
 version: 8.1
+category: 2
+category_title: "Inventory and Control of Software Assets"
+category_source: catalog
 title: "The SNMP service package is absent"
 check: package
 package: snmpd

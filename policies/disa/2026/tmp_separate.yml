@@ -1,6 +1,9 @@
 id: tmp_separate
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "/tmp is a separate filesystem"
 check: separate_mount
 path: /tmp

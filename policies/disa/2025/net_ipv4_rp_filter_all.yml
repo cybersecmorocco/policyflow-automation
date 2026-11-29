@@ -1,6 +1,9 @@
 id: net_ipv4_rp_filter_all
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The host checks the return path of IPv4 packets"
 check: sysctl
 key: net.ipv4.conf.all.rp_filter

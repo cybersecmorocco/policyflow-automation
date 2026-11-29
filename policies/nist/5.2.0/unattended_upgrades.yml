@@ -1,6 +1,9 @@
 id: unattended_upgrades
 framework: nist
 version: 5.2.0
+category: SI
+category_title: "System and Information Integrity"
+category_source: catalog
 title: "Security updates can be applied automatically"
 check: package
 package: unattended-upgrades

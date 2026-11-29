@@ -1,6 +1,9 @@
 id: net_ipv4_ip_forward
 framework: hipaa
 version: nprm-2025
+category: 164.312(e)(1)
+category_title: "Transmission security"
+category_source: catalog
 title: "The host does not forward IPv4 packets"
 check: sysctl
 key: net.ipv4.ip_forward

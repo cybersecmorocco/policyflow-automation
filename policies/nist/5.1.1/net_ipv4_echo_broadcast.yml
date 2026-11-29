@@ -1,6 +1,9 @@
 id: net_ipv4_echo_broadcast
 framework: nist
 version: 5.1.1
+category: SC
+category_title: "System and Communications Protection"
+category_source: catalog
 title: "The host ignores broadcast ICMP echo"
 check: sysctl
 key: net.ipv4.icmp_echo_ignore_broadcasts

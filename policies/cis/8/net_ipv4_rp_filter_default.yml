@@ -1,6 +1,9 @@
 id: net_ipv4_rp_filter_default
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "The host checks the return path of IPv4 packets by default"
 check: sysctl
 key: net.ipv4.conf.default.rp_filter

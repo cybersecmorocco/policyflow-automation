@@ -1,6 +1,9 @@
 id: ssh_user_environment
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "SSH does not accept user environment files"
 check: sshd
 key: permituserenvironment

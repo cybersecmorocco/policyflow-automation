@@ -1,6 +1,9 @@
 id: pass_min_days
 framework: nist
 version: 5.1.1
+category: IA
+category_title: "Identification and Authentication"
+category_source: catalog
 title: "A password cannot be changed again immediately"
 check: login_min
 key: PASS_MIN_DAYS

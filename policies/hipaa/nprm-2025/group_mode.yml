@@ -1,6 +1,9 @@
 id: group_mode
 framework: hipaa
 version: nprm-2025
+category: 164.312(a)(1)
+category_title: "Access control"
+category_source: catalog
 title: "/etc/group is not writable by group or other"
 check: mode
 path: /etc/group

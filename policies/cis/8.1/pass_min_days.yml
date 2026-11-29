@@ -1,6 +1,9 @@
 id: pass_min_days
 framework: cis
 version: 8.1
+category: 5
+category_title: "Account Management"
+category_source: catalog
 title: "A password cannot be changed again immediately"
 check: login_min
 key: PASS_MIN_DAYS

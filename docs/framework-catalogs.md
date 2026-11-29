@@ -311,3 +311,30 @@ The policy files under `policies/` are a Linux technical subset written for this
 | NIS2 Directive 2022/2555 | 10 measures | 18 |
 
 One of the files in each larger release is the host firewall default. The rest are host settings: SSH, kernel parameters, file mode and owner, passwords, audit rules, packages, processes, and items that a person must record because the host has nothing to read. A pass on this tree is a pass on these files. It is not a pass on 153 CIS safeguards, 1,014 NIST controls, the PCI-DSS standard, the HIPAA Security Rule, a DISA STIG, or NIS2.
+
+## How a file is filed
+
+Every policy file carries `framework`, `version`, `category`, `category_title`, and `category_source`. The category id is one of the publisher's own groups listed above. `category_source: catalog` means this collection chose that group for the check. `category_source: stig` means the category is the severity printed on a cited DISA rule, and `reference` holds that rule id.
+
+The placement is one group per check:
+
+| Check | CIS | NIST | PCI | HIPAA | NIS2 directive | NIS2 2024 annex |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wireless hardware review | 1 |  |  |  |  |  |
+| Package installed or absent, including file-integrity software | 2 | CM, except file-integrity and update packages in SI | 2, sudo package in 7 |  |  |  |
+| Host firewall, network sysctl, SSH ciphers and MACs | 4 | SC | 1 for the firewall, 4 for ciphers and MACs, 2 for other sysctl | Transmission security, except kernel address layout in Integrity | (g) | 8 |
+| Remaining host configuration: mounts, modules, banners, file mode, sticky bit, umask | 4 | CM for mounts, modules, banners, umask, and sticky bit; AC for file mode and owner | 2 | Access control |  |  |
+| Accounts, password limits, PAM | 5 | IA | 8 | Person or entity authentication | (i) | 11 |
+| SSH login method and sudo | 6 | IA for SSH login, AC for sudo | 8 for SSH login, 7 for sudo | Access control for direct root login; authentication for password SSH | (j) | 11 |
+| Audit rules, logging, time sync | 8 | AU | 10 | Audit controls | (b) for logging, (g) for time sync | 3 and 8 |
+| CSF Govern tag, CIS 8.1 only | govern |  |  |  |  |  |
+| Software-update integrity note, NIST 5.2.0 only |  | SA |  |  |  |  |
+| Manual organization reviews | the group named by the check | the family named by the check | 3, 11, or 12 | the standard named by the check | the Article 21 point named by the check | the annex section for that point |
+
+DISA severity is not guessed. The Ubuntu 24.04 STIG V1R7 marks the telnet package as high, rule V-270647, so `telnet_absent` is CAT I with `category_source: stig`. Every other DISA file is `unassigned`, titled "Severity not taken from a STIG rule". CAT II and CAT III remain available for a later file that cites a medium or low rule.
+
+Controls 3, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, and 18 of CIS have no file in this tree. PCI requirements 5, 6, and 9 have no file. NIST families with only a manual file are the organization reviews. Empty groups stay out of the score. A category filter that names one of them fails before the check, and the message lists the category ids that do have files.
+
+A custom firewall rule is not a framework group. Its category id is `custom` and its title is `Custom rule`. The `rules` list in the config still decides which rules run. The `categories` block filters framework files only.
+
+Article 21(j) of NIS2 has no annex section of its own in Regulation 2024/2690. The regulation places multi-factor authentication and secured communications in annex section 11, Access control. SSH login checks for the 2024 release are filed there.

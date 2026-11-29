@@ -1,6 +1,9 @@
 id: aide_installed
 framework: cis
 version: 8
+category: 2
+category_title: "Inventory and Control of Software Assets"
+category_source: catalog
 title: "File integrity software is installed"
 check: package
 package: aide

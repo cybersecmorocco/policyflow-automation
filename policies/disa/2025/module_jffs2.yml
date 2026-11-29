@@ -1,6 +1,9 @@
 id: module_jffs2
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The jffs2 kernel module is disabled"
 check: module_disabled
 module: jffs2

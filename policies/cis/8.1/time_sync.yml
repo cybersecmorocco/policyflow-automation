@@ -1,6 +1,9 @@
 id: time_sync
 framework: cis
 version: 8.1
+category: 8
+category_title: "Audit Log Management"
+category_source: catalog
 title: "A time synchronization service is running"
 check: process
 desired: running

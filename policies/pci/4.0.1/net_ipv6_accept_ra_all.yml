@@ -1,6 +1,9 @@
 id: net_ipv6_accept_ra_all
 framework: pci
 version: 4.0.1
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The host ignores IPv6 router advertisements"
 check: sysctl
 key: net.ipv6.conf.all.accept_ra

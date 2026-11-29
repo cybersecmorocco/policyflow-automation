@@ -1,6 +1,9 @@
 id: workforce_clearance
 framework: hipaa
 version: nprm-2025
+category: 164.308(a)(3)
+category_title: "Workforce security"
+category_source: catalog
 title: "Workforce clearance is outside a host read"
 check: manual
 desired: "not measurable on the host"

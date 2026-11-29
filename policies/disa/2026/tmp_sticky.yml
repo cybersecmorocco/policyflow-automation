@@ -1,6 +1,9 @@
 id: tmp_sticky
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "/tmp has the sticky bit"
 check: sticky
 path: /tmp

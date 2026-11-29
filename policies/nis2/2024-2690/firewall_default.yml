@@ -1,6 +1,9 @@
 id: firewall_default
 framework: nis2
 version: 2024-2690
+category: 8
+category_title: "Basic cyber hygiene and training"
+category_source: catalog
 title: "The host firewall drops traffic that is not allowed"
 check: firewall_default
 desired: drop

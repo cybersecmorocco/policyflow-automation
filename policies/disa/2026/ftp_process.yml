@@ -1,6 +1,9 @@
 id: ftp_process
 framework: disa
 version: 2026
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "The FTP service is not running"
 check: process
 desired: "not running"

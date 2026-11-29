@@ -1,6 +1,9 @@
 id: tmp_sticky
 framework: nist
 version: 5.1.1
+category: CM
+category_title: "Configuration Management"
+category_source: catalog
 title: "/tmp has the sticky bit"
 check: sticky
 path: /tmp

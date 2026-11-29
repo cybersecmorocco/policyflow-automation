@@ -1,6 +1,9 @@
 id: kernel_suid_dump
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "The host does not dump core for setuid programs"
 check: sysctl
 key: fs.suid_dumpable

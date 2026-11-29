@@ -1,6 +1,9 @@
 id: uid0_only_root
 framework: hipaa
 version: 164-current
+category: 164.312(d)
+category_title: "Person or entity authentication"
+category_source: catalog
 title: "Only root has user id 0"
 check: uid0_only_root
 desired: root

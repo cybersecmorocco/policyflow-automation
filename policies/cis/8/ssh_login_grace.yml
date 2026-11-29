@@ -1,6 +1,9 @@
 id: ssh_login_grace
 framework: cis
 version: 8
+category: 4
+category_title: "Secure Configuration of Enterprise Assets and Software"
+category_source: catalog
 title: "SSH limits the login grace time"
 check: sshd_max
 key: logingracetime

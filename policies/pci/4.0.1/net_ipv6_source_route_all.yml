@@ -1,6 +1,9 @@
 id: net_ipv6_source_route_all
 framework: pci
 version: 4.0.1
+category: 2
+category_title: "Apply secure configurations to all system components"
+category_source: catalog
 title: "The host ignores IPv6 source routed packets"
 check: sysctl
 key: net.ipv6.conf.all.accept_source_route

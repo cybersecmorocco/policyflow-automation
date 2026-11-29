@@ -1,6 +1,9 @@
 id: supply_chain
 framework: nis2
 version: 2022-2555
+category: d
+category_title: "Supply-chain security"
+category_source: catalog
 title: "Supply-chain security is outside a host read"
 check: manual
 desired: "not measurable on the host"

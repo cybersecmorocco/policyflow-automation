@@ -1,6 +1,9 @@
 id: telnet_absent
 framework: cis
 version: 8.1
+category: 2
+category_title: "Inventory and Control of Software Assets"
+category_source: catalog
 title: "The telnet client is not installed"
 check: package
 package: telnet

@@ -1,6 +1,9 @@
 id: ssh_max_auth_tries
 framework: nis2
 version: 2024-2690
+category: 11
+category_title: "Access control"
+category_source: catalog
 title: "SSH limits authentication attempts"
 check: sshd_max
 key: maxauthtries

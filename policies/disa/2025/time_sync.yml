@@ -1,6 +1,9 @@
 id: time_sync
 framework: disa
 version: 2025
+category: unassigned
+category_title: "Severity not taken from a STIG rule"
+category_source: catalog
 title: "A time synchronization service is running"
 check: process
 desired: running
