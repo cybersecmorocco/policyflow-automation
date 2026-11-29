@@ -1,0 +1,7 @@
+id: rpcbind_package
+framework: nist
+version: 5.2.0
+title: "The RPC bind service package is absent"
+check: package
+package: rpcbind
+desired: absent

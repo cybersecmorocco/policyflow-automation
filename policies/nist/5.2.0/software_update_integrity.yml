@@ -1,0 +1,6 @@
+id: software_update_integrity
+framework: nist
+version: 5.2.0
+title: "Software update integrity from Release 5.2.0 is reviewed outside the host"
+check: manual
+desired: "not measurable on the host"

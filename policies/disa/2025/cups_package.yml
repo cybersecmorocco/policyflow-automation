@@ -1,0 +1,7 @@
+id: cups_package
+framework: disa
+version: 2025
+title: "The print service package is absent"
+check: package
+package: cups
+desired: absent

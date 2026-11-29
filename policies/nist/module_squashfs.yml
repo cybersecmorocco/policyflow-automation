@@ -1,6 +1,0 @@
-id: module_squashfs
-framework: nist
-title: "The squashfs kernel module is disabled"
-check: module_disabled
-module: squashfs
-desired: disabled

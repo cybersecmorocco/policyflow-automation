@@ -1,6 +1,0 @@
-id: pass_max_days
-framework: nist
-title: "Passwords expire within a year"
-check: login_max
-key: PASS_MAX_DAYS
-desired: 365

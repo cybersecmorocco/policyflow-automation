@@ -1,6 +1,0 @@
-id: net_ipv4_log_martians_all
-framework: pci
-title: "The host logs impossible IPv4 addresses on all interfaces"
-check: sysctl
-key: net.ipv4.conf.all.log_martians
-desired: 1

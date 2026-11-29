@@ -1,0 +1,6 @@
+id: firewall_default
+framework: pci
+version: 4.0
+title: "The host firewall drops traffic that is not allowed"
+check: firewall_default
+desired: drop

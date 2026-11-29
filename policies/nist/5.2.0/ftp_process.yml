@@ -1,0 +1,8 @@
+id: ftp_process
+framework: nist
+version: 5.2.0
+title: "The FTP service is not running"
+check: process
+desired: "not running"
+names:
+  - vsftpd

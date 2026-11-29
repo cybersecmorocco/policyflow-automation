@@ -1,0 +1,11 @@
+id: time_sync
+framework: hipaa
+version: 164-current
+title: "A time synchronization service is running"
+check: process
+desired: running
+names:
+  - chronyd
+  - systemd-timesyncd
+  - ntpd
+mapped: "yes"

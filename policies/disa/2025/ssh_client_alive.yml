@@ -1,0 +1,8 @@
+id: ssh_client_alive
+framework: disa
+version: 2025
+title: "SSH drops an idle session"
+check: sshd_max
+key: clientaliveinterval
+desired: 900
+nonzero: "True"

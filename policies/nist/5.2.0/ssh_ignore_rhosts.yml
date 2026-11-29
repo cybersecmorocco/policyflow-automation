@@ -1,0 +1,7 @@
+id: ssh_ignore_rhosts
+framework: nist
+version: 5.2.0
+title: "SSH ignores rhosts files"
+check: sshd
+key: ignorerhosts
+desired: "yes"

@@ -1,0 +1,11 @@
+id: time_sync
+framework: nis2
+version: 2022-2555
+title: "A time synchronization service is running"
+check: process
+desired: running
+names:
+  - chronyd
+  - systemd-timesyncd
+  - ntpd
+mapped: "yes"

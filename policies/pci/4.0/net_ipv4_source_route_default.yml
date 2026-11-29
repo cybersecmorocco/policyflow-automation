@@ -1,0 +1,7 @@
+id: net_ipv4_source_route_default
+framework: pci
+version: 4.0
+title: "The host ignores IPv4 source routed packets by default"
+check: sysctl
+key: net.ipv4.conf.default.accept_source_route
+desired: 0

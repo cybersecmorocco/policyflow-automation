@@ -1,7 +1,0 @@
-id: cups_process
-framework: nist
-title: "The print service is not running"
-check: process
-desired: "not running"
-names:
-  - cupsd

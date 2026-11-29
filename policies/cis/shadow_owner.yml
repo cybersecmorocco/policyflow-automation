@@ -1,6 +1,0 @@
-id: shadow_owner
-framework: cis
-title: "/etc/shadow is owned by root"
-check: owner
-path: /etc/shadow
-desired: root

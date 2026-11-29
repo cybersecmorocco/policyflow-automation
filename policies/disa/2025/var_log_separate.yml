@@ -1,0 +1,7 @@
+id: var_log_separate
+framework: disa
+version: 2025
+title: "/var/log is a separate filesystem"
+check: separate_mount
+path: /var/log
+desired: separate

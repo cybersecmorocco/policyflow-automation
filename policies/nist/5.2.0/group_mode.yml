@@ -1,0 +1,7 @@
+id: group_mode
+framework: nist
+version: 5.2.0
+title: "/etc/group is not writable by group or other"
+check: mode
+path: /etc/group
+desired: 644

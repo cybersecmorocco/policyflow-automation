@@ -1,0 +1,10 @@
+id: time_sync
+framework: nist
+version: 5.2.0
+title: "A time synchronization service is running"
+check: process
+desired: running
+names:
+  - chronyd
+  - systemd-timesyncd
+  - ntpd

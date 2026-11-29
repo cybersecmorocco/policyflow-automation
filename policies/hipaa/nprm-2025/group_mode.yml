@@ -1,0 +1,8 @@
+id: group_mode
+framework: hipaa
+version: nprm-2025
+title: "/etc/group is not writable by group or other"
+check: mode
+path: /etc/group
+desired: 644
+mapped: "yes"

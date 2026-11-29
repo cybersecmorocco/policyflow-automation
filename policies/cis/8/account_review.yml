@@ -1,0 +1,6 @@
+id: account_review
+framework: cis
+version: 8
+title: "Human review of local accounts is outside a host read"
+check: manual
+desired: "not measurable on the host"

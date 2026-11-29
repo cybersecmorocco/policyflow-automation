@@ -1,0 +1,6 @@
+id: banner_approval
+framework: cis
+version: 8
+title: "The legal notice text is approved outside the host"
+check: manual
+desired: "not measurable on the host"

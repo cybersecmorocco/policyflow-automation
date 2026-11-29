@@ -1,12 +1,26 @@
 ---
 # Short config. Edit this file. Do not edit the playbooks for a normal run.
+# Use the newer supported release, or name the previous one.
+# cis 8.1 or 8. nist 5.2.0 or 5.1.1. pci 4.0.1 or 4.0.
+# disa 2026 or 2025. hipaa 164-current or nprm-2025.
+# nis2 2024-2690 or 2022-2555.
 frameworks:
-  - cis
-  - disa
-  - nist
-  - pci
-  - hipaa
-  - nis2
+  cis: "8.1"
+  disa: "2026"
+  nist: "5.2.0"
+  pci: "4.0.1"
+  hipaa: "164-current"
+  nis2: "2024-2690"
+
+# A manual policy stays not_recorded until a person fills this in.
+# evidence:
+#   - id: incident_handling
+#     framework: nis2
+#     version: "2024-2690"
+#     status: done
+#     by: operator name
+#     date: 2026-11-01
+#     proof: ticket or file path
 
 # summary: fleet rows. full: one section per machine.
 report_detail: summary

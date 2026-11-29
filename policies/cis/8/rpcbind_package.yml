@@ -1,0 +1,7 @@
+id: rpcbind_package
+framework: cis
+version: 8
+title: "The RPC bind service package is absent"
+check: package
+package: rpcbind
+desired: absent

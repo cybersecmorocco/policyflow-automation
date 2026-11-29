@@ -1,0 +1,8 @@
+id: avahi_process
+framework: cis
+version: 8
+title: "The multicast DNS service is not running"
+check: process
+desired: "not running"
+names:
+  - avahi-daemon

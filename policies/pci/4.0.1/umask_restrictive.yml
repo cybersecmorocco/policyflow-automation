@@ -1,0 +1,6 @@
+id: umask_restrictive
+framework: pci
+version: 4.0.1
+title: "New files are not readable by every account"
+check: umask_min
+desired: 027

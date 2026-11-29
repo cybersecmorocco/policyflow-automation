@@ -1,0 +1,8 @@
+id: avahi_process
+framework: disa
+version: 2026
+title: "The multicast DNS service is not running"
+check: process
+desired: "not running"
+names:
+  - avahi-daemon

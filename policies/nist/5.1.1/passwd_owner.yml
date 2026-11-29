@@ -1,0 +1,7 @@
+id: passwd_owner
+framework: nist
+version: 5.1.1
+title: "/etc/passwd is owned by root"
+check: owner
+path: /etc/passwd
+desired: root

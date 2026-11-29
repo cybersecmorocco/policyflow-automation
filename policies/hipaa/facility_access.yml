@@ -1,6 +1,0 @@
-id: facility_access
-framework: hipaa
-title: "Facility access is outside a host read"
-check: manual
-desired: "not measurable on the host"
-mapped: "yes"

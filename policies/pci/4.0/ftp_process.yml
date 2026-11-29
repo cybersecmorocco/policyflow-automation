@@ -1,0 +1,8 @@
+id: ftp_process
+framework: pci
+version: 4.0
+title: "The FTP service is not running"
+check: process
+desired: "not running"
+names:
+  - vsftpd

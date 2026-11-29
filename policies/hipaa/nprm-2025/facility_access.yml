@@ -1,0 +1,7 @@
+id: facility_access
+framework: hipaa
+version: nprm-2025
+title: "Facility access is outside a host read"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

@@ -1,0 +1,7 @@
+id: home_separate
+framework: disa
+version: 2025
+title: "/home is a separate filesystem"
+check: separate_mount
+path: /home
+desired: separate

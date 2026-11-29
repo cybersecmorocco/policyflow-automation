@@ -1,6 +1,0 @@
-id: module_cramfs
-framework: nist
-title: "The cramfs kernel module is disabled"
-check: module_disabled
-module: cramfs
-desired: disabled

@@ -1,7 +1,0 @@
-id: kernel_aslr
-framework: nis2
-title: "The host randomizes process address space"
-check: sysctl
-key: kernel.randomize_va_space
-desired: 2
-mapped: "yes"

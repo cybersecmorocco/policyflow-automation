@@ -1,0 +1,8 @@
+id: rpcbind_process
+framework: cis
+version: 8.1
+title: "The RPC bind service is not running"
+check: process
+desired: "not running"
+names:
+  - rpcbind

@@ -1,0 +1,6 @@
+id: wireless
+framework: cis
+version: 8.1
+title: "Wireless interfaces are a hardware review"
+check: manual
+desired: "not measurable on the host"

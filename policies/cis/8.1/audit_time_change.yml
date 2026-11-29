@@ -1,0 +1,7 @@
+id: audit_time_change
+framework: cis
+version: 8.1
+title: "Audit rules watch changes to the system time"
+check: audit_rule
+needle: time-change
+desired: present

@@ -1,0 +1,8 @@
+id: passwd_mode
+framework: hipaa
+version: 164-current
+title: "/etc/passwd is not writable by group or other"
+check: mode
+path: /etc/passwd
+desired: 644
+mapped: "yes"

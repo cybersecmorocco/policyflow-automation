@@ -1,6 +1,0 @@
-id: home_separate
-framework: disa
-title: "/home is a separate filesystem"
-check: separate_mount
-path: /home
-desired: separate

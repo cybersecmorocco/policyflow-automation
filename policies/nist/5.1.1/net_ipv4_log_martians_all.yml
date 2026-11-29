@@ -1,0 +1,7 @@
+id: net_ipv4_log_martians_all
+framework: nist
+version: 5.1.1
+title: "The host logs impossible IPv4 addresses on all interfaces"
+check: sysctl
+key: net.ipv4.conf.all.log_martians
+desired: 1

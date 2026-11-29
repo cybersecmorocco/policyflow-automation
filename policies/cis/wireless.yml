@@ -1,5 +1,0 @@
-id: wireless
-framework: cis
-title: "Wireless interfaces are a hardware review"
-check: manual
-desired: "not measurable on the host"

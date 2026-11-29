@@ -1,0 +1,7 @@
+id: pass_min_days
+framework: pci
+version: 4.0.1
+title: "A password cannot be changed again immediately"
+check: login_min
+key: PASS_MIN_DAYS
+desired: 1

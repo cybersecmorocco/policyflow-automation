@@ -1,0 +1,7 @@
+id: audit_sudoers
+framework: disa
+version: 2026
+title: "Audit rules watch the sudoers file"
+check: audit_rule
+needle: /etc/sudoers
+desired: present

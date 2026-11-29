@@ -1,0 +1,8 @@
+id: pam_no_nullok
+framework: disa
+version: 2026
+title: "PAM does not accept a null password"
+check: text_avoids
+needle: nullok
+bucket: pam_password
+desired: absent

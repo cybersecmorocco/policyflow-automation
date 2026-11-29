@@ -1,6 +1,0 @@
-id: module_hfs
-framework: cis
-title: "The hfs kernel module is disabled"
-check: module_disabled
-module: hfs
-desired: disabled

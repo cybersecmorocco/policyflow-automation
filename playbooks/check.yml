@@ -11,18 +11,15 @@
       ansible.builtin.import_role:
         name: config
 
-    - name: Find framework policy files
-      ansible.builtin.find:
-        paths: "{{ playbook_dir }}/../policies"
-        patterns: "*.yml"
-        recurse: true
-      register: policy_files
+    - name: Select one supported version of each framework
+      policyflow_select:
+        root: "{{ playbook_dir }}/../policies"
+        frameworks: "{{ frameworks | to_json }}"
+      register: framework_selection
 
-    - name: Load the selected framework policies
+    - name: Keep the selected policies
       ansible.builtin.set_fact:
-        selected_policies: "{{ selected_policies | default([]) + [lookup('ansible.builtin.file', item.path) | from_yaml] }}"
-      loop: "{{ policy_files.files }}"
-      when: (lookup('ansible.builtin.file', item.path) | from_yaml).framework in frameworks
+        selected_policies: "{{ framework_selection.policies }}"
 
 - name: Read each Linux lab machine
   hosts: linux
@@ -54,6 +51,7 @@
     - name: Run the selected framework policies on this machine
       policyflow_policies:
         policies: "{{ hostvars['localhost'].selected_policies }}"
+        evidence: "{{ evidence | default([]) }}"
       register: policy_run
 
     - name: Keep the framework results for the report
@@ -82,7 +80,7 @@
         dest: "{{ playbook_dir }}/../reports/policyflow.pdf"
         hosts: "{{ report_hosts }}"
         detail: "{{ report_detail | default('summary') }}"
-        frameworks: "{{ frameworks | default([]) }}"
+        frameworks: "{{ frameworks.keys() | list if frameworks is mapping else frameworks }}"
 
     - name: Write the text report
       ansible.builtin.copy:

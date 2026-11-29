@@ -1,0 +1,7 @@
+id: kernel_aslr
+framework: disa
+version: 2025
+title: "The host randomizes process address space"
+check: sysctl
+key: kernel.randomize_va_space
+desired: 2

@@ -1,0 +1,7 @@
+id: audit_identity
+framework: disa
+version: 2026
+title: "Audit rules watch identity files"
+check: audit_rule
+needle: identity
+desired: present

@@ -1,0 +1,8 @@
+id: crontab_mode
+framework: hipaa
+version: 164-current
+title: "/etc/crontab is readable only by root"
+check: mode
+path: /etc/crontab
+desired: 600
+mapped: "yes"

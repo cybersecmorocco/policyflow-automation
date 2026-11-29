@@ -1,0 +1,7 @@
+id: ftp_package
+framework: nist
+version: 5.2.0
+title: "The FTP service package is absent"
+check: package
+package: vsftpd
+desired: absent

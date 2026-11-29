@@ -1,0 +1,6 @@
+id: firewall_default
+framework: nist
+version: 5.1.1
+title: "The host firewall drops traffic that is not allowed"
+check: firewall_default
+desired: drop

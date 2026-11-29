@@ -1,0 +1,6 @@
+id: umask_restrictive
+framework: disa
+version: 2026
+title: "New files are not readable by every account"
+check: umask_min
+desired: 027

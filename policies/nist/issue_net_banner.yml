@@ -1,6 +1,0 @@
-id: issue_net_banner
-framework: nist
-title: "A network login banner file is present"
-check: file_nonempty
-path: /etc/issue.net
-desired: present

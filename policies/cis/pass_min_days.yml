@@ -1,6 +1,0 @@
-id: pass_min_days
-framework: cis
-title: "A password cannot be changed again immediately"
-check: login_min
-key: PASS_MIN_DAYS
-desired: 1

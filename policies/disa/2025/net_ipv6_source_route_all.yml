@@ -1,0 +1,7 @@
+id: net_ipv6_source_route_all
+framework: disa
+version: 2025
+title: "The host ignores IPv6 source routed packets"
+check: sysctl
+key: net.ipv6.conf.all.accept_source_route
+desired: 0

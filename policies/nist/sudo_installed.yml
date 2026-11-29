@@ -1,6 +1,0 @@
-id: sudo_installed
-framework: nist
-title: "Privilege changes go through sudo"
-check: package
-package: sudo
-desired: installed

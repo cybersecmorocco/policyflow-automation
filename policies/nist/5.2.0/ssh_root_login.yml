@@ -1,0 +1,7 @@
+id: ssh_root_login
+framework: nist
+version: 5.2.0
+title: "SSH does not allow a direct root login"
+check: sshd
+key: permitrootlogin
+desired: "no"

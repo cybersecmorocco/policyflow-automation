@@ -1,5 +1,0 @@
-id: media
-framework: nist
-title: "MP family controls are an organization review, not a host read"
-check: manual
-desired: "not measurable on the host"

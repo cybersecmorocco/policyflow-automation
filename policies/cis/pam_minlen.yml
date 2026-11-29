@@ -1,6 +1,0 @@
-id: pam_minlen
-framework: cis
-title: "Passwords have a minimum length"
-check: pam_min
-key: minlen
-desired: 14

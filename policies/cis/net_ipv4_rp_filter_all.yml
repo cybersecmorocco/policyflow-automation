@@ -1,7 +1,0 @@
-id: net_ipv4_rp_filter_all
-framework: cis
-title: "The host checks the return path of IPv4 packets"
-check: sysctl
-key: net.ipv4.conf.all.rp_filter
-desired: 1
-compare: min

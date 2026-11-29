@@ -1,0 +1,6 @@
+id: compilation_2026
+framework: disa
+version: 2026
+title: "This row marks the 2026 STIG compilation"
+check: manual
+desired: "not measurable on the host"

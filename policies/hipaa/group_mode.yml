@@ -1,7 +1,0 @@
-id: group_mode
-framework: hipaa
-title: "/etc/group is not writable by group or other"
-check: mode
-path: /etc/group
-desired: 644
-mapped: "yes"

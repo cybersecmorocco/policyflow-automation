@@ -1,6 +1,0 @@
-id: module_freevxfs
-framework: pci
-title: "The freevxfs kernel module is disabled"
-check: module_disabled
-module: freevxfs
-desired: disabled

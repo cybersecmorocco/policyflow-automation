@@ -1,5 +1,0 @@
-id: personnel
-framework: nist
-title: "PS family controls are an organization review, not a host read"
-check: manual
-desired: "not measurable on the host"

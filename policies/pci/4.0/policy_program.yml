@@ -1,0 +1,6 @@
+id: policy_program
+framework: pci
+version: 4.0
+title: "The written security policy is outside a host read"
+check: manual
+desired: "not measurable on the host"

@@ -1,7 +1,0 @@
-id: snmp_process
-framework: nist
-title: "The SNMP service is not running"
-check: process
-desired: "not running"
-names:
-  - snmpd

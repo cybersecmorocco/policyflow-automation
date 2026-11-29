@@ -1,0 +1,7 @@
+id: training
+framework: nis2
+version: 2022-2555
+title: "Security training is outside a host read"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

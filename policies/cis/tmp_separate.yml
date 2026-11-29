@@ -1,6 +1,0 @@
-id: tmp_separate
-framework: cis
-title: "/tmp is a separate filesystem"
-check: separate_mount
-path: /tmp
-desired: separate

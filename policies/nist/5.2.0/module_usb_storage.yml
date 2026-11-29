@@ -1,0 +1,7 @@
+id: module_usb_storage
+framework: nist
+version: 5.2.0
+title: "The usb-storage kernel module is disabled"
+check: module_disabled
+module: usb-storage
+desired: disabled

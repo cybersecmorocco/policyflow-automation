@@ -1,0 +1,7 @@
+id: var_log_separate
+framework: cis
+version: 8.1
+title: "/var/log is a separate filesystem"
+check: separate_mount
+path: /var/log
+desired: separate

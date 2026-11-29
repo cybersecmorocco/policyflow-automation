@@ -1,0 +1,7 @@
+id: gshadow_mode
+framework: pci
+version: 4.0.1
+title: "/etc/gshadow is readable only by root"
+check: mode
+path: /etc/gshadow
+desired: 640

@@ -1,0 +1,7 @@
+id: net_ipv6_accept_redirects_default
+framework: nist
+version: 5.2.0
+title: "The host ignores IPv6 ICMP redirects by default"
+check: sysctl
+key: net.ipv6.conf.default.accept_redirects
+desired: 0

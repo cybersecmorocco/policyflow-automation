@@ -1,0 +1,7 @@
+id: cups_package
+framework: pci
+version: 4.0.1
+title: "The print service package is absent"
+check: package
+package: cups
+desired: absent

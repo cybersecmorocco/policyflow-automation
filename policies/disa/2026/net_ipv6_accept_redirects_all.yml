@@ -1,0 +1,7 @@
+id: net_ipv6_accept_redirects_all
+framework: disa
+version: 2026
+title: "The host ignores IPv6 ICMP redirects"
+check: sysctl
+key: net.ipv6.conf.all.accept_redirects
+desired: 0

@@ -1,6 +1,0 @@
-id: continuity
-framework: nis2
-title: "Business continuity plans are outside a host read"
-check: manual
-desired: "not measurable on the host"
-mapped: "yes"

@@ -1,0 +1,8 @@
+id: nis_process
+framework: cis
+version: 8
+title: "The NIS client is not running"
+check: process
+desired: "not running"
+names:
+  - ypbind

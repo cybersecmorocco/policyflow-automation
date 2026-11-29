@@ -1,0 +1,7 @@
+id: module_cramfs
+framework: disa
+version: 2026
+title: "The cramfs kernel module is disabled"
+check: module_disabled
+module: cramfs
+desired: disabled

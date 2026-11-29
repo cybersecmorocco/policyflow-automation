@@ -1,0 +1,7 @@
+id: group_mode
+framework: disa
+version: 2026
+title: "/etc/group is not writable by group or other"
+check: mode
+path: /etc/group
+desired: 644

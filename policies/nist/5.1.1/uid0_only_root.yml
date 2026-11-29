@@ -1,0 +1,6 @@
+id: uid0_only_root
+framework: nist
+version: 5.1.1
+title: "Only root has user id 0"
+check: uid0_only_root
+desired: root

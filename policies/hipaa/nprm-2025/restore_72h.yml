@@ -1,0 +1,7 @@
+id: restore_72h
+framework: hipaa
+version: nprm-2025
+title: "The 2025 proposal asks for restoration within 72 hours"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

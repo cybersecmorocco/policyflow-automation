@@ -1,6 +1,0 @@
-id: var_tmp_separate
-framework: disa
-title: "/var/tmp is a separate filesystem"
-check: separate_mount
-path: /var/tmp
-desired: separate

@@ -1,0 +1,7 @@
+id: module_hfsplus
+framework: nist
+version: 5.1.1
+title: "The hfsplus kernel module is disabled"
+check: module_disabled
+module: hfsplus
+desired: disabled

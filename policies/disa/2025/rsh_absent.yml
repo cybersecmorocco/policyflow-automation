@@ -1,0 +1,7 @@
+id: rsh_absent
+framework: disa
+version: 2025
+title: "The rsh client is not installed"
+check: package
+package: rsh-client
+desired: absent

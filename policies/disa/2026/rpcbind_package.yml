@@ -1,0 +1,7 @@
+id: rpcbind_package
+framework: disa
+version: 2026
+title: "The RPC bind service package is absent"
+check: package
+package: rpcbind
+desired: absent

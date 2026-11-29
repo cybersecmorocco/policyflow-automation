@@ -1,6 +1,0 @@
-id: var_separate
-framework: cis
-title: "/var is a separate filesystem"
-check: separate_mount
-path: /var
-desired: separate

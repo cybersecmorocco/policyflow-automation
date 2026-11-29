@@ -1,0 +1,7 @@
+id: asset_inventory_annual
+framework: hipaa
+version: nprm-2025
+title: "The 2025 proposal asks for an asset inventory at least every 12 months"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

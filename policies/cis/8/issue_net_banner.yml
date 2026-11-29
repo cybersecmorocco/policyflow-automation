@@ -1,0 +1,7 @@
+id: issue_net_banner
+framework: cis
+version: 8
+title: "A network login banner file is present"
+check: file_nonempty
+path: /etc/issue.net
+desired: present

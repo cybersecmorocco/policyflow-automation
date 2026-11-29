@@ -1,0 +1,7 @@
+id: shadow_mode
+framework: pci
+version: 4.0
+title: "/etc/shadow is readable only by root"
+check: mode
+path: /etc/shadow
+desired: 640

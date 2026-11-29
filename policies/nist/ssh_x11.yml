@@ -1,6 +1,0 @@
-id: ssh_x11
-framework: nist
-title: "SSH does not forward X11"
-check: sshd
-key: x11forwarding
-desired: "no"

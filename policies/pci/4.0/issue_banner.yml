@@ -1,0 +1,7 @@
+id: issue_banner
+framework: pci
+version: 4.0
+title: "A local login banner file is present"
+check: file_nonempty
+path: /etc/issue
+desired: present

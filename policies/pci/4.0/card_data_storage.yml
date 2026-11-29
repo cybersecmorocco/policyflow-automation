@@ -1,0 +1,6 @@
+id: card_data_storage
+framework: pci
+version: 4.0
+title: "Where card data is stored is an application review"
+check: manual
+desired: "not measurable on the host"

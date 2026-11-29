@@ -1,6 +1,0 @@
-id: ssh_ignore_rhosts
-framework: cis
-title: "SSH ignores rhosts files"
-check: sshd
-key: ignorerhosts
-desired: "yes"

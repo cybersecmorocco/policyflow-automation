@@ -1,0 +1,8 @@
+id: snmp_process
+framework: disa
+version: 2025
+title: "The SNMP service is not running"
+check: process
+desired: "not running"
+names:
+  - snmpd

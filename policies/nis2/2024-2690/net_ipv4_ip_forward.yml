@@ -1,0 +1,8 @@
+id: net_ipv4_ip_forward
+framework: nis2
+version: 2024-2690
+title: "The host does not forward IPv4 packets"
+check: sysctl
+key: net.ipv4.ip_forward
+desired: 0
+mapped: "yes"

@@ -1,6 +1,0 @@
-id: net_ipv4_source_route_all
-framework: cis
-title: "The host ignores IPv4 source routed packets on all interfaces"
-check: sysctl
-key: net.ipv4.conf.all.accept_source_route
-desired: 0

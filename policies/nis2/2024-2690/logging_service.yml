@@ -1,0 +1,11 @@
+id: logging_service
+framework: nis2
+version: 2024-2690
+title: "A logging or audit service is running"
+check: process
+desired: running
+names:
+  - auditd
+  - rsyslogd
+  - systemd-journald
+mapped: "yes"

@@ -1,6 +1,0 @@
-id: passwd_owner
-framework: disa
-title: "/etc/passwd is owned by root"
-check: owner
-path: /etc/passwd
-desired: root

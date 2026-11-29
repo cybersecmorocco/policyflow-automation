@@ -1,0 +1,7 @@
+id: module_hfsplus
+framework: cis
+version: 8.1
+title: "The hfsplus kernel module is disabled"
+check: module_disabled
+module: hfsplus
+desired: disabled

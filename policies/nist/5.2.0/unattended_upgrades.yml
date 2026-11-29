@@ -1,0 +1,7 @@
+id: unattended_upgrades
+framework: nist
+version: 5.2.0
+title: "Security updates can be applied automatically"
+check: package
+package: unattended-upgrades
+desired: installed

@@ -1,6 +1,0 @@
-id: firewall_default
-framework: hipaa
-title: "The host firewall drops traffic that is not allowed"
-check: firewall_default
-desired: drop
-mapped: "yes"

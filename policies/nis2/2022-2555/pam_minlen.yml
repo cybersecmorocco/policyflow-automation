@@ -1,0 +1,8 @@
+id: pam_minlen
+framework: nis2
+version: 2022-2555
+title: "Passwords have a minimum length"
+check: pam_min
+key: minlen
+desired: 14
+mapped: "yes"

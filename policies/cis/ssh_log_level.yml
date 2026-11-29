@@ -1,6 +1,0 @@
-id: ssh_log_level
-framework: cis
-title: "SSH logs at info or verbose"
-check: sshd_choice
-key: loglevel
-desired: "INFO VERBOSE"

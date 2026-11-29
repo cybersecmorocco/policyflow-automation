@@ -1,6 +1,0 @@
-id: module_udf
-framework: nist
-title: "The udf kernel module is disabled"
-check: module_disabled
-module: udf
-desired: disabled

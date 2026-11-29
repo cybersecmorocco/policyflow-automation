@@ -1,6 +1,0 @@
-id: module_hfsplus
-framework: nist
-title: "The hfsplus kernel module is disabled"
-check: module_disabled
-module: hfsplus
-desired: disabled

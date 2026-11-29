@@ -1,0 +1,7 @@
+id: issue_net_banner
+framework: pci
+version: 4.0.1
+title: "A network login banner file is present"
+check: file_nonempty
+path: /etc/issue.net
+desired: present

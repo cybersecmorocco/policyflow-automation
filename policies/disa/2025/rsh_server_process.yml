@@ -1,0 +1,8 @@
+id: rsh_server_process
+framework: disa
+version: 2025
+title: "The rsh service is not running"
+check: process
+desired: "not running"
+names:
+  - rshd

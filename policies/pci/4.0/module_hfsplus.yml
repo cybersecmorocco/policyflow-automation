@@ -1,0 +1,7 @@
+id: module_hfsplus
+framework: pci
+version: 4.0
+title: "The hfsplus kernel module is disabled"
+check: module_disabled
+module: hfsplus
+desired: disabled

@@ -1,0 +1,7 @@
+id: pam_minlen
+framework: pci
+version: 4.0
+title: "Passwords have a minimum length"
+check: pam_min
+key: minlen
+desired: 14

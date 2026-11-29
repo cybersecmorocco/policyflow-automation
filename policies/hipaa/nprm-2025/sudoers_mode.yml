@@ -1,0 +1,8 @@
+id: sudoers_mode
+framework: hipaa
+version: nprm-2025
+title: "/etc/sudoers is not writable by group or other"
+check: mode
+path: /etc/sudoers
+desired: 440
+mapped: "yes"

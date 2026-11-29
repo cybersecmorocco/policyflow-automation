@@ -1,0 +1,7 @@
+id: ftp_package
+framework: disa
+version: 2026
+title: "The FTP service package is absent"
+check: package
+package: vsftpd
+desired: absent

@@ -1,0 +1,7 @@
+id: ssh_log_level
+framework: disa
+version: 2026
+title: "SSH logs at info or verbose"
+check: sshd_choice
+key: loglevel
+desired: "INFO VERBOSE"

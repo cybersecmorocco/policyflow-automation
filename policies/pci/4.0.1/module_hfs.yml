@@ -1,0 +1,7 @@
+id: module_hfs
+framework: pci
+version: 4.0.1
+title: "The hfs kernel module is disabled"
+check: module_disabled
+module: hfs
+desired: disabled

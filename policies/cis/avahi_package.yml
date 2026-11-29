@@ -1,6 +1,0 @@
-id: avahi_package
-framework: cis
-title: "The multicast DNS service package is absent"
-check: package
-package: avahi-daemon
-desired: absent

@@ -16,12 +16,12 @@ The collection ships its own Ansible modules where a built-in module cannot do t
 
 On Linux, Windows, and macOS the check compares the host with these frameworks:
 
-- CIS
-- DISA STIG
-- NIST SP 800-53
-- PCI-DSS
-- HIPAA
-- NIS2
+- CIS Controls 8.1, or 8
+- DISA compilation 2026, or 2025
+- NIST SP 800-53 release 5.2.0, or 5.1.1
+- PCI-DSS 4.0.1, or 4.0
+- HIPAA Security Rule as currently in force, or the January 2025 proposal
+- NIS2 Regulation 2024/2690, or Directive 2022/2555
 
 HIPAA and NIS2 are reported as mapped technical controls: access, logging, firewall policy, encryption settings, and account hygiene. A passing control means that setting matched. The PDF does not issue a legal certification.
 

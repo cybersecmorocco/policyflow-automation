@@ -1,5 +1,0 @@
-id: documentation
-framework: disa
-title: "Operational procedure documents are outside a host read"
-check: manual
-desired: "not measurable on the host"

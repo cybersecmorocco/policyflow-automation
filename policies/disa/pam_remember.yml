@@ -1,7 +1,0 @@
-id: pam_remember
-framework: disa
-title: "Previous passwords are remembered"
-check: text_contains
-needle: remember=
-bucket: pam_password
-desired: present

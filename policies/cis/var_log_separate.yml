@@ -1,6 +1,0 @@
-id: var_log_separate
-framework: cis
-title: "/var/log is a separate filesystem"
-check: separate_mount
-path: /var/log
-desired: separate

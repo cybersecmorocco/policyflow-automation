@@ -1,0 +1,7 @@
+id: tmp_separate
+framework: disa
+version: 2026
+title: "/tmp is a separate filesystem"
+check: separate_mount
+path: /tmp
+desired: separate

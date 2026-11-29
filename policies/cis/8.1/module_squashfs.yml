@@ -1,0 +1,7 @@
+id: module_squashfs
+framework: cis
+version: 8.1
+title: "The squashfs kernel module is disabled"
+check: module_disabled
+module: squashfs
+desired: disabled

@@ -1,0 +1,7 @@
+id: shadow_owner
+framework: nist
+version: 5.2.0
+title: "/etc/shadow is owned by root"
+check: owner
+path: /etc/shadow
+desired: root

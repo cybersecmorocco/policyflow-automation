@@ -1,0 +1,7 @@
+id: ssh_login_grace
+framework: cis
+version: 8.1
+title: "SSH limits the login grace time"
+check: sshd_max
+key: logingracetime
+desired: 60

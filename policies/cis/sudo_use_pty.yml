@@ -1,7 +1,0 @@
-id: sudo_use_pty
-framework: cis
-title: "sudo runs commands in a pseudo-terminal"
-check: text_contains
-needle: use_pty
-bucket: sudoers
-desired: present

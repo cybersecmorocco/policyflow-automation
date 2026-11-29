@@ -1,0 +1,7 @@
+id: module_cramfs
+framework: nist
+version: 5.2.0
+title: "The cramfs kernel module is disabled"
+check: module_disabled
+module: cramfs
+desired: disabled

@@ -1,0 +1,7 @@
+id: transmission_policy
+framework: hipaa
+version: nprm-2025
+title: "The transmission policy document is outside a host read"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

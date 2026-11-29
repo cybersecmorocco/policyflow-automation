@@ -109,6 +109,15 @@ class Page(object):
         return ("\n".join(self.commands) + "\n").encode("latin-1", "replace")
 
 
+def framework_label(hosts, name):
+    for host in hosts:
+        for finding in host.get("findings") or []:
+            names = [str(item).lower() for item in finding.get("frameworks") or []]
+            if name.lower() in names and finding.get("version"):
+                return "%s %s" % (name.upper(), finding["version"])
+    return name.upper()
+
+
 def result_color(result):
     if result == "pass":
         return PASS
@@ -180,13 +189,13 @@ class Document(object):
                 continue
             self.need(52)
             page = self.page()
-            page.fill(WHITE, left, self.y - 36, 86, 48)
-            page.text("F2", 9, left + 8, self.y - 4, name.upper(), INK)
+            page.fill(WHITE, left, self.y - 36, 124, 48)
+            page.text("F2", 8, left + 6, self.y - 4, clip(framework_label(hosts, name), 22), INK)
             page.text("F2", 14, left + 8, self.y - 24, str(stats["score"]), result_color("pass" if stats["score"] >= 80 else "fail"))
             if name in MAPPED:
                 page.text("F1", 6, left + 36, self.y - 22, "mapped", MUTED)
-            left += 94
-            if left > 520:
+            left += 132
+            if left > 480:
                 left = 36
                 self.y -= 56
         self.y -= 56

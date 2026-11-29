@@ -1,0 +1,7 @@
+id: ssh_ignore_rhosts
+framework: cis
+version: 8.1
+title: "SSH ignores rhosts files"
+check: sshd
+key: ignorerhosts
+desired: "yes"

@@ -1,0 +1,7 @@
+id: access_termination_24h
+framework: hipaa
+version: nprm-2025
+title: "The 2025 proposal asks for access removal within 24 hours"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

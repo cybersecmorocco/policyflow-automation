@@ -1,0 +1,6 @@
+id: govern_function
+framework: cis
+version: 8.1
+title: "The Govern function from the CSF 2.0 alignment is reviewed outside the host"
+check: manual
+desired: "not measurable on the host"

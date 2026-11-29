@@ -1,5 +1,0 @@
-id: quarterly_scan
-framework: pci
-title: "External scanning is outside a host read"
-check: manual
-desired: "not measurable on the host"

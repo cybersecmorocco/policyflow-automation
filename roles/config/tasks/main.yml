@@ -8,7 +8,7 @@
     that:
       - item in ['cis', 'disa', 'nist', 'pci', 'hipaa', 'nis2']
     fail_msg: "Unknown framework {{ item }}. Use cis, disa, nist, pci, hipaa, or nis2."
-  loop: "{{ frameworks }}"
+  loop: "{{ frameworks.keys() | list if frameworks is mapping else frameworks }}"
 
 - name: Accept summary or full report detail
   ansible.builtin.assert:

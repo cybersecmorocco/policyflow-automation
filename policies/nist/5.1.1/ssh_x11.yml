@@ -1,0 +1,7 @@
+id: ssh_x11
+framework: nist
+version: 5.1.1
+title: "SSH does not forward X11"
+check: sshd
+key: x11forwarding
+desired: "no"

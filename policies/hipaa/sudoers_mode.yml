@@ -1,7 +1,0 @@
-id: sudoers_mode
-framework: hipaa
-title: "/etc/sudoers is not writable by group or other"
-check: mode
-path: /etc/sudoers
-desired: 440
-mapped: "yes"

@@ -1,0 +1,7 @@
+id: rsh_server_package
+framework: pci
+version: 4.0.1
+title: "The rsh service package is absent"
+check: package
+package: rsh-server
+desired: absent

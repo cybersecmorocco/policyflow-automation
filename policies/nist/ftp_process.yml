@@ -1,7 +1,0 @@
-id: ftp_process
-framework: nist
-title: "The FTP service is not running"
-check: process
-desired: "not running"
-names:
-  - vsftpd

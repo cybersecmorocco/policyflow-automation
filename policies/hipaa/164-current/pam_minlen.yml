@@ -1,0 +1,8 @@
+id: pam_minlen
+framework: hipaa
+version: 164-current
+title: "Passwords have a minimum length"
+check: pam_min
+key: minlen
+desired: 14
+mapped: "yes"

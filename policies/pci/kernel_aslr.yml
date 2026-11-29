@@ -1,6 +1,0 @@
-id: kernel_aslr
-framework: pci
-title: "The host randomizes process address space"
-check: sysctl
-key: kernel.randomize_va_space
-desired: 2

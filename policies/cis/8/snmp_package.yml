@@ -1,0 +1,7 @@
+id: snmp_package
+framework: cis
+version: 8
+title: "The SNMP service package is absent"
+check: package
+package: snmpd
+desired: absent

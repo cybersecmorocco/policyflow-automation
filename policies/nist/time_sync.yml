@@ -1,9 +1,0 @@
-id: time_sync
-framework: nist
-title: "A time synchronization service is running"
-check: process
-desired: running
-names:
-  - chronyd
-  - systemd-timesyncd
-  - ntpd

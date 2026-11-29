@@ -1,6 +1,0 @@
-id: ssh_user_environment
-framework: cis
-title: "SSH does not accept user environment files"
-check: sshd
-key: permituserenvironment
-desired: "no"

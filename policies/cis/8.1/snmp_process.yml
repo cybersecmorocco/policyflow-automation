@@ -1,0 +1,8 @@
+id: snmp_process
+framework: cis
+version: 8.1
+title: "The SNMP service is not running"
+check: process
+desired: "not running"
+names:
+  - snmpd

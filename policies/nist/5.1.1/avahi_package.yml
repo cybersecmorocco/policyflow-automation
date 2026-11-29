@@ -1,0 +1,7 @@
+id: avahi_package
+framework: nist
+version: 5.1.1
+title: "The multicast DNS service package is absent"
+check: package
+package: avahi-daemon
+desired: absent

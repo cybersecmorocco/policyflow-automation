@@ -1,0 +1,6 @@
+id: documentation
+framework: disa
+version: 2026
+title: "Operational procedure documents are outside a host read"
+check: manual
+desired: "not measurable on the host"

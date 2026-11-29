@@ -1,6 +1,0 @@
-id: workforce_clearance
-framework: hipaa
-title: "Workforce clearance is outside a host read"
-check: manual
-desired: "not measurable on the host"
-mapped: "yes"

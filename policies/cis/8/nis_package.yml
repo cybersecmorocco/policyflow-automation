@@ -1,0 +1,7 @@
+id: nis_package
+framework: cis
+version: 8
+title: "The NIS client package is absent"
+check: package
+package: nis
+desired: absent

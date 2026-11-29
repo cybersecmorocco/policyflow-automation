@@ -1,0 +1,8 @@
+id: shadow_mode
+framework: hipaa
+version: nprm-2025
+title: "/etc/shadow is readable only by root"
+check: mode
+path: /etc/shadow
+desired: 640
+mapped: "yes"

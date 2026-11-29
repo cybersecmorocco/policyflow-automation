@@ -1,0 +1,6 @@
+id: firewall_default
+framework: disa
+version: 2026
+title: "The host firewall drops traffic that is not allowed"
+check: firewall_default
+desired: drop

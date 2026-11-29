@@ -1,0 +1,7 @@
+id: pass_warn_age
+framework: disa
+version: 2026
+title: "Users are warned before a password expires"
+check: login_min
+key: PASS_WARN_AGE
+desired: 7

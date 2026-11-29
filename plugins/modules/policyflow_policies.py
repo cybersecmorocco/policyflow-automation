@@ -329,6 +329,27 @@ def gather(run):
     }
 
 
+def apply_evidence(policy, result, observed, records):
+    """A manual item stays unseen until a person records who did it and when."""
+    if result != "manual":
+        return result, observed
+    for record in records or []:
+        same = (
+            record.get("id") == policy.get("id")
+            and record.get("framework") == policy.get("framework")
+            and str(record.get("version")) == str(policy.get("version"))
+        )
+        if not same:
+            continue
+        who = str(record.get("by") or "").strip()
+        when = str(record.get("date") or "").strip()
+        status = str(record.get("status") or "").strip()
+        if status in ("done", "not_done") and who and when:
+            label = "done" if status == "done" else "not_done"
+            return "recorded", "%s by %s on %s" % (label, who, when)
+    return "not_recorded", "no evidence record"
+
+
 def finding_for(policy, result, observed):
     frameworks = [policy.get("framework")]
     return {
@@ -336,6 +357,7 @@ def finding_for(policy, result, observed):
         "title": policy.get("title"),
         "kind": "policy",
         "frameworks": frameworks,
+        "version": str(policy.get("version", "")),
         "result": result,
         "desired": str(policy.get("desired", "")),
         "observed": observed,
@@ -347,7 +369,10 @@ def main():
     from ansible.module_utils.basic import AnsibleModule
 
     module = AnsibleModule(
-        argument_spec=dict(policies=dict(type="list", required=True)),
+        argument_spec=dict(
+            policies=dict(type="list", required=True),
+            evidence=dict(type="list", default=[]),
+        ),
         supports_check_mode=True,
     )
 
@@ -358,6 +383,7 @@ def main():
     findings = []
     for policy in module.params["policies"]:
         result, observed = evaluate(policy, host)
+        result, observed = apply_evidence(policy, result, observed, module.params["evidence"])
         findings.append(finding_for(policy, result, observed))
     module.exit_json(changed=False, findings=findings)
 

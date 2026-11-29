@@ -1,0 +1,7 @@
+id: transmission_policy
+framework: hipaa
+version: 164-current
+title: "The transmission policy document is outside a host read"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

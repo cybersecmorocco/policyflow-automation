@@ -1,0 +1,7 @@
+id: telnet_absent
+framework: cis
+version: 8
+title: "The telnet client is not installed"
+check: package
+package: telnet
+desired: absent

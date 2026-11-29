@@ -1,0 +1,7 @@
+id: ssh_host_based
+framework: cis
+version: 8.1
+title: "SSH does not trust host-based login"
+check: sshd
+key: hostbasedauthentication
+desired: "no"

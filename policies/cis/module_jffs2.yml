@@ -1,6 +1,0 @@
-id: module_jffs2
-framework: cis
-title: "The jffs2 kernel module is disabled"
-check: module_disabled
-module: jffs2
-desired: disabled

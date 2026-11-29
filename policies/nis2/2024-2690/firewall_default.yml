@@ -1,0 +1,7 @@
+id: firewall_default
+framework: nis2
+version: 2024-2690
+title: "The host firewall drops traffic that is not allowed"
+check: firewall_default
+desired: drop
+mapped: "yes"

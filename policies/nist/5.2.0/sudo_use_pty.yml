@@ -1,0 +1,8 @@
+id: sudo_use_pty
+framework: nist
+version: 5.2.0
+title: "sudo runs commands in a pseudo-terminal"
+check: text_contains
+needle: use_pty
+bucket: sudoers
+desired: present

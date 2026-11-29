@@ -1,0 +1,7 @@
+id: cups_package
+framework: nist
+version: 5.1.1
+title: "The print service package is absent"
+check: package
+package: cups
+desired: absent

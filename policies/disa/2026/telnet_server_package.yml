@@ -1,0 +1,7 @@
+id: telnet_server_package
+framework: disa
+version: 2026
+title: "The telnet service package is absent"
+check: package
+package: telnetd
+desired: absent

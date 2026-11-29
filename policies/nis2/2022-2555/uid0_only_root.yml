@@ -1,0 +1,7 @@
+id: uid0_only_root
+framework: nis2
+version: 2022-2555
+title: "Only root has user id 0"
+check: uid0_only_root
+desired: root
+mapped: "yes"

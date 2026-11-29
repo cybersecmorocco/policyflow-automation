@@ -1,6 +1,0 @@
-id: module_usb_storage
-framework: pci
-title: "The usb-storage kernel module is disabled"
-check: module_disabled
-module: usb-storage
-desired: disabled

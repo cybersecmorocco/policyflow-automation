@@ -1,0 +1,7 @@
+id: module_squashfs
+framework: nist
+version: 5.1.1
+title: "The squashfs kernel module is disabled"
+check: module_disabled
+module: squashfs
+desired: disabled

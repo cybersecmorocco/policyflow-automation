@@ -1,6 +1,0 @@
-id: audit_time_change
-framework: disa
-title: "Audit rules watch changes to the system time"
-check: audit_rule
-needle: time-change
-desired: present

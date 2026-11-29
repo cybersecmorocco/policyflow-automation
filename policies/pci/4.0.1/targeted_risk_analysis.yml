@@ -1,0 +1,6 @@
+id: targeted_risk_analysis
+framework: pci
+version: 4.0.1
+title: "A targeted risk analysis required by v4.0.1 is outside a host read"
+check: manual
+desired: "not measurable on the host"

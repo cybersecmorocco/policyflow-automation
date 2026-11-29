@@ -1,5 +1,0 @@
-id: risk
-framework: nist
-title: "RA family controls are an organization review, not a host read"
-check: manual
-desired: "not measurable on the host"

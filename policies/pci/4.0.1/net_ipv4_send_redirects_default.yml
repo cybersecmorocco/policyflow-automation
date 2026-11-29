@@ -1,0 +1,7 @@
+id: net_ipv4_send_redirects_default
+framework: pci
+version: 4.0.1
+title: "The host does not send ICMP redirects by default"
+check: sysctl
+key: net.ipv4.conf.default.send_redirects
+desired: 0

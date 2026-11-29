@@ -1,0 +1,7 @@
+id: module_udf
+framework: nist
+version: 5.1.1
+title: "The udf kernel module is disabled"
+check: module_disabled
+module: udf
+desired: disabled

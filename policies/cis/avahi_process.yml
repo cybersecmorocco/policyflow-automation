@@ -1,7 +1,0 @@
-id: avahi_process
-framework: cis
-title: "The multicast DNS service is not running"
-check: process
-desired: "not running"
-names:
-  - avahi-daemon

@@ -1,0 +1,7 @@
+id: sudoers_mode
+framework: disa
+version: 2025
+title: "/etc/sudoers is not writable by group or other"
+check: mode
+path: /etc/sudoers
+desired: 440

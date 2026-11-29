@@ -1,6 +1,0 @@
-id: telnet_server_package
-framework: cis
-title: "The telnet service package is absent"
-check: package
-package: telnetd
-desired: absent

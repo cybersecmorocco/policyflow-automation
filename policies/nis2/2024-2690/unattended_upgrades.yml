@@ -1,0 +1,8 @@
+id: unattended_upgrades
+framework: nis2
+version: 2024-2690
+title: "Security updates can be applied automatically"
+check: package
+package: unattended-upgrades
+desired: installed
+mapped: "yes"
