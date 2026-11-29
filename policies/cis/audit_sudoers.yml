@@ -1,0 +1,6 @@
+id: audit_sudoers
+framework: cis
+title: "Audit rules watch the sudoers file"
+check: audit_rule
+needle: /etc/sudoers
+desired: present

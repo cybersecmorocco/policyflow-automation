@@ -1,0 +1,7 @@
+id: avahi_process
+framework: nist
+title: "The multicast DNS service is not running"
+check: process
+desired: "not running"
+names:
+  - avahi-daemon

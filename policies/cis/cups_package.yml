@@ -1,0 +1,6 @@
+id: cups_package
+framework: cis
+title: "The print service package is absent"
+check: package
+package: cups
+desired: absent

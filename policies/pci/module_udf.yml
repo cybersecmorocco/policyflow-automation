@@ -1,0 +1,6 @@
+id: module_udf
+framework: pci
+title: "The udf kernel module is disabled"
+check: module_disabled
+module: udf
+desired: disabled

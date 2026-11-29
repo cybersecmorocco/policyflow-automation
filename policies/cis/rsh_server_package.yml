@@ -1,0 +1,6 @@
+id: rsh_server_package
+framework: cis
+title: "The rsh service package is absent"
+check: package
+package: rsh-server
+desired: absent

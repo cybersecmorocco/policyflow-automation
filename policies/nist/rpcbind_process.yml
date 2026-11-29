@@ -1,0 +1,7 @@
+id: rpcbind_process
+framework: nist
+title: "The RPC bind service is not running"
+check: process
+desired: "not running"
+names:
+  - rpcbind

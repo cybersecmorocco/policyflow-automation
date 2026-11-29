@@ -1,0 +1,6 @@
+id: audit_time_change
+framework: nist
+title: "Audit rules watch changes to the system time"
+check: audit_rule
+needle: time-change
+desired: present

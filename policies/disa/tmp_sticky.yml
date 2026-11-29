@@ -1,0 +1,6 @@
+id: tmp_sticky
+framework: disa
+title: "/tmp has the sticky bit"
+check: sticky
+path: /tmp
+desired: sticky

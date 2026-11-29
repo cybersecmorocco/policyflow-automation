@@ -1,0 +1,6 @@
+id: module_freevxfs
+framework: nist
+title: "The freevxfs kernel module is disabled"
+check: module_disabled
+module: freevxfs
+desired: disabled

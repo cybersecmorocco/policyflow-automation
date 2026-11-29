@@ -65,6 +65,39 @@ PACKAGES = [
     ("rsh_absent", "The rsh client is not installed", "rsh-client", "absent"),
 ]
 
+EXTRA = [
+    ("uid0_only_root", "Only root has user id 0", "uid0_only_root", {"desired": "root"}),
+    ("no_empty_password", "No account has an empty password", "no_empty_password", {"desired": "none"}),
+    ("umask_restrictive", "New files are not readable by every account", "umask_min", {"desired": "027"}),
+    ("tmp_sticky", "/tmp has the sticky bit", "sticky", {"path": "/tmp", "desired": "sticky"}),
+    ("pam_minlen", "Passwords have a minimum length", "pam_min", {"key": "minlen", "desired": "14"}),
+    ("pam_remember", "Previous passwords are remembered", "text_contains", {"bucket": "pam_password", "needle": "remember=", "desired": "present"}),
+    ("pam_no_nullok", "PAM does not accept a null password", "text_avoids", {"bucket": "pam_password", "needle": "nullok", "desired": "absent"}),
+    ("sudo_use_pty", "sudo runs commands in a pseudo-terminal", "text_contains", {"bucket": "sudoers", "needle": "use_pty", "desired": "present"}),
+    ("sudo_logfile", "sudo writes a command log", "text_contains", {"bucket": "sudoers", "needle": "logfile", "desired": "present"}),
+    ("audit_time_change", "Audit rules watch changes to the system time", "audit_rule", {"needle": "time-change", "desired": "present"}),
+    ("audit_identity", "Audit rules watch identity files", "audit_rule", {"needle": "identity", "desired": "present"}),
+    ("audit_sudoers", "Audit rules watch the sudoers file", "audit_rule", {"needle": "/etc/sudoers", "desired": "present"}),
+    ("ssh_weak_ciphers", "SSH does not offer weak ciphers", "ssh_banned", {"key": "ciphers", "desired": "3des-cbc aes128-cbc aes192-cbc aes256-cbc arcfour blowfish-cbc"}),
+    ("ssh_weak_macs", "SSH does not offer weak MAC algorithms", "ssh_banned", {"key": "macs", "desired": "hmac-md5 hmac-md5-96 hmac-sha1-96 umac-64@openssh.com"}),
+    ("ssh_user_environment", "SSH does not accept user environment files", "sshd", {"key": "permituserenvironment", "desired": "no"}),
+    ("issue_banner", "A local login banner file is present", "file_nonempty", {"path": "/etc/issue", "desired": "present"}),
+    ("issue_net_banner", "A network login banner file is present", "file_nonempty", {"path": "/etc/issue.net", "desired": "present"}),
+]
+
+DISABLED_MODULES = ["cramfs", "freevxfs", "jffs2", "hfs", "hfsplus", "squashfs", "udf", "usb-storage"]
+
+ABSENT_SERVICES = [
+    ("avahi", "The multicast DNS service", "avahi-daemon", "avahi-daemon"),
+    ("cups", "The print service", "cups", "cupsd"),
+    ("rpcbind", "The RPC bind service", "rpcbind", "rpcbind"),
+    ("snmp", "The SNMP service", "snmpd", "snmpd"),
+    ("ftp", "The FTP service", "vsftpd", "vsftpd"),
+    ("telnet_server", "The telnet service", "telnetd", "telnetd"),
+    ("nis", "The NIS client", "nis", "ypbind"),
+    ("rsh_server", "The rsh service", "rsh-server", "rshd"),
+]
+
 MOUNTS = [
     ("/tmp", "tmp_separate", "/tmp is a separate filesystem"),
     ("/var", "var_separate", "/var is a separate filesystem"),
@@ -129,7 +162,7 @@ def yaml_quote(value):
 
 def dump(policy):
     lines = []
-    for key in ("id", "framework", "title", "check", "key", "path", "package", "desired", "names", "mapped", "compare"):
+    for key in ("id", "framework", "title", "check", "key", "path", "package", "module", "needle", "bucket", "desired", "names", "mapped", "compare", "nonzero"):
         if key not in policy:
             continue
         value = policy[key]
@@ -190,6 +223,25 @@ def build():
             add(policies, framework, "time_sync", "A time synchronization service is running", "process", {"names": ["chronyd", "systemd-timesyncd", "ntpd"], "desired": "running"}, mapped)
         if framework in ("cis", "nist"):
             add(policies, framework, "aide_installed", "File integrity software is installed", "package", {"package": "aide", "desired": "installed"})
+        if framework in ("cis", "disa", "nist", "pci"):
+            for policy_id, title, check, extra in EXTRA:
+                add(policies, framework, policy_id, title, check, extra)
+            for module_name in DISABLED_MODULES:
+                add(
+                    policies,
+                    framework,
+                    "module_%s" % module_name.replace("-", "_"),
+                    "The %s kernel module is disabled" % module_name,
+                    "module_disabled",
+                    {"module": module_name, "desired": "disabled"},
+                )
+            for policy_id, title, package, process in ABSENT_SERVICES:
+                add(policies, framework, policy_id + "_package", title + " package is absent", "package", {"package": package, "desired": "absent"})
+                add(policies, framework, policy_id + "_process", title + " is not running", "process", {"names": [process], "desired": "not running"})
+        if framework in ("hipaa", "nis2"):
+            add(policies, framework, "uid0_only_root", "Only root has user id 0", "uid0_only_root", {"desired": "root"}, mapped)
+            add(policies, framework, "no_empty_password", "No account has an empty password", "no_empty_password", {"desired": "none"}, mapped)
+            add(policies, framework, "pam_minlen", "Passwords have a minimum length", "pam_min", {"key": "minlen", "desired": "14"}, mapped)
         for policy_id, title in MANUAL[framework]:
             add(policies, framework, policy_id, title, "manual", {"desired": "not measurable on the host"}, mapped)
     return policies

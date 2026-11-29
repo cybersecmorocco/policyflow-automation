@@ -1,0 +1,6 @@
+id: audit_identity
+framework: nist
+title: "Audit rules watch identity files"
+check: audit_rule
+needle: identity
+desired: present

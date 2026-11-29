@@ -1,0 +1,5 @@
+id: uid0_only_root
+framework: disa
+title: "Only root has user id 0"
+check: uid0_only_root
+desired: root

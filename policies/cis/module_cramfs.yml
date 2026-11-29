@@ -1,0 +1,6 @@
+id: module_cramfs
+framework: cis
+title: "The cramfs kernel module is disabled"
+check: module_disabled
+module: cramfs
+desired: disabled

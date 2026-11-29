@@ -1,0 +1,7 @@
+id: ftp_process
+framework: disa
+title: "The FTP service is not running"
+check: process
+desired: "not running"
+names:
+  - vsftpd

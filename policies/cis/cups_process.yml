@@ -1,0 +1,7 @@
+id: cups_process
+framework: cis
+title: "The print service is not running"
+check: process
+desired: "not running"
+names:
+  - cupsd

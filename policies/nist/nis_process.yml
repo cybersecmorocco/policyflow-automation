@@ -1,0 +1,7 @@
+id: nis_process
+framework: nist
+title: "The NIS client is not running"
+check: process
+desired: "not running"
+names:
+  - ypbind

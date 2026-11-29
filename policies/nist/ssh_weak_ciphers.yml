@@ -1,0 +1,6 @@
+id: ssh_weak_ciphers
+framework: nist
+title: "SSH does not offer weak ciphers"
+check: ssh_banned
+key: ciphers
+desired: "3des-cbc aes128-cbc aes192-cbc aes256-cbc arcfour blowfish-cbc"

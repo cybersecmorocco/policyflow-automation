@@ -1,0 +1,6 @@
+id: pam_minlen
+framework: disa
+title: "Passwords have a minimum length"
+check: pam_min
+key: minlen
+desired: 14

@@ -1,0 +1,6 @@
+id: audit_identity
+framework: cis
+title: "Audit rules watch identity files"
+check: audit_rule
+needle: identity
+desired: present

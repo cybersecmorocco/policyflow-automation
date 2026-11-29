@@ -1,0 +1,6 @@
+id: ssh_user_environment
+framework: disa
+title: "SSH does not accept user environment files"
+check: sshd
+key: permituserenvironment
+desired: "no"

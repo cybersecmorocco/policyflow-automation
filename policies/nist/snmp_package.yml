@@ -1,0 +1,6 @@
+id: snmp_package
+framework: nist
+title: "The SNMP service package is absent"
+check: package
+package: snmpd
+desired: absent

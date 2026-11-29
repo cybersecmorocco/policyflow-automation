@@ -1,0 +1,5 @@
+id: umask_restrictive
+framework: nist
+title: "New files are not readable by every account"
+check: umask_min
+desired: 027

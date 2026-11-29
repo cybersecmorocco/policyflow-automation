@@ -1,0 +1,7 @@
+id: pam_remember
+framework: pci
+title: "Previous passwords are remembered"
+check: text_contains
+needle: remember=
+bucket: pam_password
+desired: present

@@ -48,7 +48,10 @@ def read_sysctl(run):
 
 
 def read_text(run, path):
-    rc, out, err = run(["cat", path])
+    script = "if [ -d '%s' ]; then find '%s' -type f -exec cat {} +; else cat '%s'; fi" % (path, path, path)
+    rc, out, err = run(["/bin/sh", "-c", script])
+    if rc != 0 or out == "":
+        rc, out, err = run(["sudo", "-n", "/bin/sh", "-c", script])
     return out if rc == 0 else ""
 
 
@@ -114,6 +117,55 @@ def as_int(value):
         return None
 
 
+def as_int_octal(value):
+    text = str(value).strip()
+    if text.startswith("0") or len(text) == 3:
+        try:
+            return int(text, 8)
+        except ValueError:
+            return None
+    return as_int(text)
+
+
+def uid_zero_accounts(text):
+    names = []
+    for line in text.splitlines():
+        parts = line.split(":")
+        if len(parts) > 2 and parts[2] == "0":
+            names.append(parts[0])
+    return names
+
+
+def empty_password_accounts(text):
+    names = []
+    for line in text.splitlines():
+        parts = line.split(":")
+        if len(parts) > 1 and parts[1] == "":
+            names.append(parts[0])
+    return names
+
+
+def pam_value(text, key):
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if "=" in stripped:
+            name, value = stripped.split("=", 1)
+            if name.strip() == key:
+                return value.strip()
+        parts = stripped.split()
+        if parts and parts[0] == key and len(parts) > 1:
+            return parts[1]
+    return "absent"
+
+
+def cached_stat(host, path):
+    if path not in host["files"]:
+        host["files"][path] = file_stat(host["run"], path)
+    return host["files"][path]
+
+
 def evaluate(policy, host):
     kind = policy.get("check")
     desired = str(policy.get("desired", ""))
@@ -145,11 +197,11 @@ def evaluate(policy, host):
             return ("pass" if got >= want else "fail"), observed
         return ("pass" if observed == desired else "fail"), observed
     if kind == "mode":
-        stat = host["files"].get(policy["path"])
+        stat = cached_stat(host, policy["path"])
         observed = "absent" if stat is None else stat["mode"]
         return ("pass" if observed == desired else "fail"), observed
     if kind == "owner":
-        stat = host["files"].get(policy["path"])
+        stat = cached_stat(host, policy["path"])
         observed = "absent" if stat is None else stat["owner"]
         return ("pass" if observed == desired else "fail"), observed
     if kind == "package":
@@ -184,6 +236,69 @@ def evaluate(policy, host):
         if number is None or limit is None:
             return "fail", observed
         return ("pass" if number >= limit else "fail"), observed
+    if kind == "umask_min":
+        observed = login_value(host["login_defs"], "UMASK")
+        got = as_int_octal(observed)
+        want = as_int_octal(desired)
+        if got is None or want is None:
+            return "fail", observed
+        return ("pass" if got >= want else "fail"), observed
+    if kind == "uid0_only_root":
+        names = uid_zero_accounts(host["passwd"])
+        observed = ",".join(names) if names else "none"
+        return ("pass" if observed == "root" else "fail"), observed
+    if kind == "no_empty_password":
+        names = empty_password_accounts(host["shadow"])
+        observed = ",".join(names) if names else "none"
+        return ("pass" if observed == "none" else "fail"), observed
+    if kind == "sticky":
+        stat = cached_stat(host, policy["path"])
+        if stat is None:
+            return "fail", "absent"
+        observed = "sticky" if stat["mode"].startswith("1") else stat["mode"]
+        return ("pass" if observed == desired else "fail"), observed
+    if kind == "audit_rule":
+        present = policy.get("needle", "") in host["audit_rules"]
+        observed = "present" if present else "absent"
+        return ("pass" if observed == desired else "fail"), observed
+    if kind == "pam_min":
+        observed = pam_value(host["pwquality"], policy["key"])
+        got = as_int(observed)
+        want = as_int(desired)
+        if got is None or want is None:
+            return "fail", observed
+        return ("pass" if got >= want else "fail"), observed
+    if kind == "text_contains":
+        haystack = host["texts"].get(policy.get("bucket"), "")
+        needle = policy.get("needle", "")
+        present = needle in haystack
+        observed = "present" if present else "absent"
+        return ("pass" if observed == desired else "fail"), observed
+    if kind == "text_avoids":
+        haystack = host["texts"].get(policy.get("bucket"), "")
+        needle = policy.get("needle", "")
+        present = needle in haystack
+        observed = "present" if present else "absent"
+        return ("pass" if (desired == "absent" and not present) or (desired == "present" and present) else "fail"), observed
+    if kind == "module_disabled":
+        name = policy.get("module")
+        if name in host["loaded_modules"]:
+            observed = "loaded"
+        elif ("blacklist %s" % name) in host["modprobe"] or ("install %s /bin" % name) in host["modprobe"]:
+            observed = "disabled"
+        else:
+            observed = "not blacklisted"
+        return ("pass" if observed == desired else "fail"), observed
+    if kind == "ssh_banned":
+        observed = host["sshd"].get(policy["key"].lower(), "absent")
+        banned = [item for item in desired.split() if item in observed.split(",")]
+        if observed == "absent":
+            return "fail", observed
+        return ("pass" if not banned else "fail"), ("none" if not banned else ",".join(banned))
+    if kind == "file_nonempty":
+        text = read_text(host["run"], policy["path"]).strip()
+        observed = "present" if text else "empty"
+        return ("pass" if observed == desired else "fail"), observed
     return "fail", "unknown check"
 
 
@@ -200,6 +315,17 @@ def gather(run):
         "files": files,
         "login_defs": read_text(run, "/etc/login.defs"),
         "root_source": mount_source(run, "/"),
+        "passwd": read_text(run, "/etc/passwd"),
+        "shadow": read_text(run, "/etc/shadow"),
+        "pwquality": read_text(run, "/etc/security/pwquality.conf"),
+        "audit_rules": read_text(run, "/etc/audit/audit.rules") + "\n" + read_text(run, "/etc/audit/rules.d"),
+        "loaded_modules": set(line.split()[0] for line in read_text(run, "/proc/modules").splitlines() if line.split()),
+        "modprobe": read_text(run, "/etc/modprobe.d"),
+        "texts": {
+            "sudoers": read_text(run, "/etc/sudoers") + "\n" + read_text(run, "/etc/sudoers.d"),
+            "pam_password": read_text(run, "/etc/pam.d/common-password"),
+            "pam_auth": read_text(run, "/etc/pam.d/common-auth"),
+        },
     }
 
 

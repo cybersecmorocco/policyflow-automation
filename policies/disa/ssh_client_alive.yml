@@ -4,3 +4,4 @@ title: "SSH drops an idle session"
 check: sshd_max
 key: clientaliveinterval
 desired: 900
+nonzero: "True"

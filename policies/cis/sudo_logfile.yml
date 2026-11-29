@@ -1,0 +1,7 @@
+id: sudo_logfile
+framework: cis
+title: "sudo writes a command log"
+check: text_contains
+needle: logfile
+bucket: sudoers
+desired: present
