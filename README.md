@@ -25,6 +25,8 @@ On Linux, Windows, and macOS the check compares the host with these frameworks:
 
 HIPAA and NIS2 are reported as mapped technical controls: access, logging, firewall policy, encryption settings, and account hygiene. A passing control means that setting matched. The PDF does not issue a legal certification.
 
+The published size of each framework, its own groups, and the sources for those figures are in [docs/framework-catalogs.md](docs/framework-catalogs.md). The policy files in this repository are a Linux subset of those catalogs.
+
 On a firewall, the check compares the running configuration with the rules that should be there. Each firewall type is its own implementation. Host firewalls and appliance-style firewalls do not share one module.
 
 ## The report
