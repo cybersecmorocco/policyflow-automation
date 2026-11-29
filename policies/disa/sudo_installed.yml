@@ -1,0 +1,6 @@
+id: sudo_installed
+framework: disa
+title: "Privilege changes go through sudo"
+check: package
+package: sudo
+desired: installed

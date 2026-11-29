@@ -1,0 +1,5 @@
+id: contingency
+framework: nist
+title: "CP family controls are an organization review, not a host read"
+check: manual
+desired: "not measurable on the host"

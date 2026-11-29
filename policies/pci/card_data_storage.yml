@@ -1,0 +1,5 @@
+id: card_data_storage
+framework: pci
+title: "Where card data is stored is an application review"
+check: manual
+desired: "not measurable on the host"

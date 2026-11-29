@@ -1,0 +1,6 @@
+id: var_log_audit_separate
+framework: disa
+title: "/var/log/audit is a separate filesystem"
+check: separate_mount
+path: /var/log/audit
+desired: separate

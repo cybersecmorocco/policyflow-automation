@@ -1,0 +1,6 @@
+id: kernel_suid_dump
+framework: pci
+title: "The host does not dump core for setuid programs"
+check: sysctl
+key: fs.suid_dumpable
+desired: 0

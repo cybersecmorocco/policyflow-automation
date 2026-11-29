@@ -1,0 +1,6 @@
+id: incident_handling
+framework: nis2
+title: "The incident-handling process is outside a host read"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

@@ -1,0 +1,6 @@
+id: sudo_installed
+framework: pci
+title: "Privilege changes go through sudo"
+check: package
+package: sudo
+desired: installed

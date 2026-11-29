@@ -1,0 +1,6 @@
+id: aide_installed
+framework: nist
+title: "File integrity software is installed"
+check: package
+package: aide
+desired: installed

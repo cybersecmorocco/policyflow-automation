@@ -1,0 +1,6 @@
+id: ssh_login_grace
+framework: nist
+title: "SSH limits the login grace time"
+check: sshd_max
+key: logingracetime
+desired: 60

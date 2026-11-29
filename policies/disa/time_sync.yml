@@ -1,0 +1,9 @@
+id: time_sync
+framework: disa
+title: "A time synchronization service is running"
+check: process
+desired: running
+names:
+  - chronyd
+  - systemd-timesyncd
+  - ntpd

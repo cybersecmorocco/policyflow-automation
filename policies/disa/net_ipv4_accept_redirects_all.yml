@@ -1,0 +1,6 @@
+id: net_ipv4_accept_redirects_all
+framework: disa
+title: "The host ignores IPv4 ICMP redirects on all interfaces"
+check: sysctl
+key: net.ipv4.conf.all.accept_redirects
+desired: 0

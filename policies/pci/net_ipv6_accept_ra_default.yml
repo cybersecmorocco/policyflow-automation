@@ -1,0 +1,6 @@
+id: net_ipv6_accept_ra_default
+framework: pci
+title: "The host ignores IPv6 router advertisements by default"
+check: sysctl
+key: net.ipv6.conf.default.accept_ra
+desired: 0

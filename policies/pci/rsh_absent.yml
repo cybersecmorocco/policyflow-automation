@@ -1,0 +1,6 @@
+id: rsh_absent
+framework: pci
+title: "The rsh client is not installed"
+check: package
+package: rsh-client
+desired: absent

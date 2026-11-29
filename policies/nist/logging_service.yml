@@ -1,0 +1,9 @@
+id: logging_service
+framework: nist
+title: "A logging or audit service is running"
+check: process
+desired: running
+names:
+  - auditd
+  - rsyslogd
+  - systemd-journald

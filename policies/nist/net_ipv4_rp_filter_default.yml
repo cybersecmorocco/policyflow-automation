@@ -1,0 +1,7 @@
+id: net_ipv4_rp_filter_default
+framework: nist
+title: "The host checks the return path of IPv4 packets by default"
+check: sysctl
+key: net.ipv4.conf.default.rp_filter
+desired: 1
+compare: min

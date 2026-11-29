@@ -1,0 +1,6 @@
+id: passwd_mode
+framework: disa
+title: "/etc/passwd is not writable by group or other"
+check: mode
+path: /etc/passwd
+desired: 644

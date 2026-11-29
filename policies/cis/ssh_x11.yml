@@ -1,0 +1,6 @@
+id: ssh_x11
+framework: cis
+title: "SSH does not forward X11"
+check: sshd
+key: x11forwarding
+desired: "no"

@@ -1,0 +1,6 @@
+id: net_ipv4_bogus_errors
+framework: pci
+title: "The host ignores bogus ICMP errors"
+check: sysctl
+key: net.ipv4.icmp_ignore_bogus_error_responses
+desired: 1

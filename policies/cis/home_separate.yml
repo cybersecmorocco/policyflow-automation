@@ -1,0 +1,6 @@
+id: home_separate
+framework: cis
+title: "/home is a separate filesystem"
+check: separate_mount
+path: /home
+desired: separate

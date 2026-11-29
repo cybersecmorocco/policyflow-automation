@@ -11,6 +11,19 @@
       ansible.builtin.import_role:
         name: config
 
+    - name: Find framework policy files
+      ansible.builtin.find:
+        paths: "{{ playbook_dir }}/../policies"
+        patterns: "*.yml"
+        recurse: true
+      register: policy_files
+
+    - name: Load the selected framework policies
+      ansible.builtin.set_fact:
+        selected_policies: "{{ selected_policies | default([]) + [lookup('ansible.builtin.file', item.path) | from_yaml] }}"
+      loop: "{{ policy_files.files }}"
+      when: (lookup('ansible.builtin.file', item.path) | from_yaml).framework in frameworks
+
 - name: Read each Linux lab machine
   hosts: linux
   gather_facts: true
@@ -38,27 +51,14 @@
       loop: "{{ rule_checks.results }}"
       when: item.finding is defined
 
-    - name: Test the host controls
-      policyflow_check:
-        kind: control
-        name: "{{ item.name }}"
-        desired: "{{ item.desired }}"
-      loop:
-        - name: ssh_root_login
-          desired: "no"
-        - name: ssh_password_auth
-          desired: "no"
-        - name: firewall_default
-          desired: drop
-        - name: logging_service
-          desired: running
-      register: control_checks
+    - name: Run the selected framework policies on this machine
+      policyflow_policies:
+        policies: "{{ hostvars['localhost'].selected_policies }}"
+      register: policy_run
 
-    - name: Keep the control results for the report
+    - name: Keep the framework results for the report
       ansible.builtin.set_fact:
-        policyflow_findings: "{{ policyflow_findings | default([]) + [item.finding] }}"
-      loop: "{{ control_checks.results }}"
-      when: item.finding is defined
+        policyflow_findings: "{{ policyflow_findings | default([]) + policy_run.findings }}"
 
 - name: Write the report
   hosts: localhost
@@ -81,6 +81,8 @@
       policyflow_report:
         dest: "{{ playbook_dir }}/../reports/policyflow.pdf"
         hosts: "{{ report_hosts }}"
+        detail: "{{ report_detail | default('summary') }}"
+        frameworks: "{{ frameworks | default([]) }}"
 
     - name: Write the text report
       ansible.builtin.copy:
@@ -90,7 +92,7 @@
           {% for machine in report_hosts %}
           host {{ machine.host }}
           {% for finding in machine.findings %}
-          {{ finding.name }}  {{ finding.result }}  desired={{ finding.desired }}  observed={{ finding.observed }}
+          {{ (finding.frameworks | default(['rule'])) | join(',') }}  {{ finding.name }}  {{ finding.result }}  desired={{ finding.desired }}  observed={{ finding.observed }}
           {% endfor %}
           {% endfor %}
 

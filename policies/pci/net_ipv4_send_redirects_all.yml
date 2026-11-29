@@ -1,0 +1,6 @@
+id: net_ipv4_send_redirects_all
+framework: pci
+title: "The host does not send ICMP redirects on all interfaces"
+check: sysctl
+key: net.ipv4.conf.all.send_redirects
+desired: 0

@@ -1,0 +1,5 @@
+id: vendor_accounts
+framework: pci
+title: "Shared and vendor accounts are an organization review"
+check: manual
+desired: "not measurable on the host"

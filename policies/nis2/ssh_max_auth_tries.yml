@@ -1,0 +1,7 @@
+id: ssh_max_auth_tries
+framework: nis2
+title: "SSH limits authentication attempts"
+check: sshd_max
+key: maxauthtries
+desired: 4
+mapped: "yes"

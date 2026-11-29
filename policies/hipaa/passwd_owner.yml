@@ -1,0 +1,7 @@
+id: passwd_owner
+framework: hipaa
+title: "/etc/passwd is owned by root"
+check: owner
+path: /etc/passwd
+desired: root
+mapped: "yes"

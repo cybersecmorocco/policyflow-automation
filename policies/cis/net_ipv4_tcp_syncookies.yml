@@ -1,0 +1,6 @@
+id: net_ipv4_tcp_syncookies
+framework: cis
+title: "The host uses TCP syncookies"
+check: sysctl
+key: net.ipv4.tcp_syncookies
+desired: 1

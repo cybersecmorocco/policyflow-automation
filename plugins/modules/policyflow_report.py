@@ -1,12 +1,14 @@
 #!/usr/bin/python
-"""Write a one-page PDF dashboard from check findings. Does not change remote hosts."""
+"""Write the check dashboard as a PDF. Does not change remote hosts."""
 
 DOCUMENTATION = r"""
 ---
 module: policyflow_report
 short_description: Write the check dashboard as a PDF
 description:
-  - Count pass, fail, and waived findings and write a dashboard PDF.
+  - Summary mode lists one row per machine.
+  - Detail mode adds each control, its framework, the result, and the values.
+  - A framework score appears only for a framework selected in the config.
 options:
   dest:
     description: Path of the PDF on the control node.
@@ -16,6 +18,14 @@ options:
     description: Machines and their findings.
     required: true
     type: list
+  detail:
+    description: summary or full.
+    type: str
+    default: summary
+  frameworks:
+    description: Frameworks selected for this run.
+    type: list
+    default: []
 """
 
 INK = (0.12, 0.14, 0.18)
@@ -28,18 +38,37 @@ PASS = (0.12, 0.48, 0.34)
 FAIL = (0.70, 0.22, 0.18)
 WAIVED = (0.42, 0.46, 0.52)
 AMBER = (0.72, 0.46, 0.12)
+MAPPED = ("hipaa", "nis2")
 
 
-def totals(hosts):
-    findings = []
+def findings_of(hosts):
+    rows = []
     for host in hosts:
-        findings.extend(host.get("findings") or [])
+        for finding in host.get("findings") or []:
+            rows.append(finding)
+    return rows
+
+
+def count_results(findings):
     passed = sum(1 for item in findings if item.get("result") == "pass")
     failed = sum(1 for item in findings if item.get("result") == "fail")
     waived = sum(1 for item in findings if item.get("result") == "waived")
     decided = passed + failed
     score = int(round(100.0 * passed / decided)) if decided else 0
     return passed, failed, waived, score
+
+
+def framework_score(hosts, framework):
+    matched = []
+    for finding in findings_of(hosts):
+        names = [str(name).lower() for name in finding.get("frameworks") or []]
+        if framework.lower() in names:
+            matched.append(finding)
+    automated = [item for item in matched if item.get("result") in ("pass", "fail")]
+    if not automated:
+        return None
+    passed, failed, waived, score = count_results(automated)
+    return {"passed": passed, "failed": failed, "waived": waived, "score": score}
 
 
 def clip(value, limit):
@@ -88,75 +117,148 @@ def result_color(result):
     return WAIVED
 
 
-def draw_dashboard(hosts):
-    passed, failed, waived, score = totals(hosts)
-    page = Page()
-    page.fill(PAPER, 0, 0, 612, 792)
-    page.fill(NAVY, 0, 714, 612, 78)
-    page.text("F2", 22, 36, 748, "PolicyFlow", WHITE)
-    page.text("F1", 10, 36, 728, "Check report", (0.78, 0.84, 0.90))
-    page.text("F1", 10, 430, 746, "%d machine%s in this run" % (len(hosts), "" if len(hosts) == 1 else "s"), (0.78, 0.84, 0.90))
+class Document(object):
+    def __init__(self, selected):
+        self.pages = [Page()]
+        self.y = 700
+        self.selected = [str(name).lower() for name in selected or []]
 
-    page.fill(WHITE, 36, 560, 250, 130)
-    page.text("F1", 9, 52, 662, "SCORE", MUTED)
-    page.text("F2", 42, 52, 608, "%d" % score, INK)
-    page.text("F1", 11, 128, 622, "of 100", MUTED)
-    bar = score / 100.0
-    page.fill(LINE, 52, 584, 202, 8)
-    tone = PASS if score >= 80 else AMBER if score >= 50 else FAIL
-    page.fill(tone, 52, 584, 202 * bar, 8)
-    page.text("F1", 8, 52, 568, "Pass divided by pass and fail. Waived is not in the score.", MUTED)
+    def page(self):
+        return self.pages[-1]
 
-    cards = (
-        (302, "PASS", passed, PASS),
-        (404, "FAIL", failed, FAIL),
-        (506, "WAIVED", waived, WAIVED),
-    )
-    for left, label, count, color in cards:
-        page.fill(WHITE, left, 590, 90, 100)
-        page.fill(color, left, 678, 90, 6)
-        page.text("F1", 8, left + 12, 656, label, MUTED)
-        page.text("F2", 28, left + 12, 616, str(count), INK)
+    def need(self, height):
+        if self.y - height >= 48:
+            return
+        self.pages.append(Page())
+        self.pages[-1].fill(PAPER, 0, 0, 612, 792)
+        self.y = 740
 
-    page.text("F2", 13, 36, 528, "Findings", INK)
-    page.text("F1", 9, 36, 512, "Each row is one check on one machine. The result is the observed value compared with the desired value.", MUTED)
+    def header(self, hosts, detail):
+        page = self.page()
+        page.fill(PAPER, 0, 0, 612, 792)
+        page.fill(NAVY, 0, 714, 612, 78)
+        page.text("F2", 22, 36, 748, "PolicyFlow", WHITE)
+        mode = "Detail" if detail == "full" else "Summary"
+        page.text("F1", 10, 36, 728, "Check report  ·  %s" % mode, (0.78, 0.84, 0.90))
+        label = "%d machine%s in this run" % (len(hosts), "" if len(hosts) == 1 else "s")
+        page.text("F1", 10, 400, 746, label, (0.78, 0.84, 0.90))
+        self.y = 690
 
-    columns = (36, 168, 250, 390)
-    headers = ("Check", "Result", "Desired", "Observed")
-    y = 486
-    page.fill(NAVY, 36, y, 540, 22)
-    for left, label in zip(columns, headers):
-        page.text("F1", 8, left + 8, y + 7, label, WHITE)
-    y -= 26
+    def score_block(self, hosts):
+        passed, failed, waived, score = count_results(findings_of(hosts))
+        page = self.page()
+        page.fill(WHITE, 36, 548, 250, 130)
+        page.text("F1", 9, 52, 650, "SCORE", MUTED)
+        page.text("F2", 42, 52, 596, "%d" % score, INK)
+        page.text("F1", 11, 128, 610, "of 100", MUTED)
+        page.fill(LINE, 52, 572, 202, 8)
+        tone = PASS if score >= 80 else AMBER if score >= 50 else FAIL
+        page.fill(tone, 52, 572, 202 * (score / 100.0), 8)
+        page.text("F1", 8, 52, 556, "Pass divided by pass and fail. Waived is not in the score.", MUTED)
+        cards = ((302, "PASS", passed, PASS), (404, "FAIL", failed, FAIL), (506, "WAIVED", waived, WAIVED))
+        for left, label, count, color in cards:
+            page.fill(WHITE, left, 578, 90, 100)
+            page.fill(color, left, 672, 90, 6)
+            page.text("F1", 8, left + 12, 650, label, MUTED)
+            page.text("F2", 28, left + 12, 610, str(count), INK)
+        self.y = 520
 
-    row_index = 0
-    for host in hosts:
-        if y < 72:
-            break
-        page.text("F2", 10, 36, y + 4, clip(host.get("host", ""), 40), NAVY)
-        y -= 22
-        for finding in host.get("findings") or []:
-            if y < 48:
-                break
-            if row_index % 2 == 0:
-                page.fill((0.985, 0.985, 0.98), 36, y - 4, 540, 24)
-            page.text("F1", 9, columns[0] + 8, y + 3, clip(finding.get("name"), 22), INK)
-            color = result_color(finding.get("result"))
-            page.fill(color, columns[1] + 6, y, 52, 14)
-            page.text("F1", 8, columns[1] + 14, y + 3, clip(finding.get("result"), 8), WHITE)
-            page.text("F1", 8, columns[2] + 8, y + 3, clip(finding.get("desired"), 24), MUTED)
-            page.text("F1", 8, columns[3] + 8, y + 3, clip(finding.get("observed"), 32), INK)
-            y -= 26
-            row_index += 1
+    def framework_block(self, hosts, selected):
+        names = [str(name).lower() for name in selected or []]
+        if not names:
+            return
+        self.need(70)
+        page = self.page()
+        page.text("F2", 12, 36, self.y, "Framework scores", INK)
+        self.y -= 8
+        page.text("F1", 8, 36, self.y - 10, "Computed only from controls observed in this run.", MUTED)
+        self.y -= 28
+        left = 36
+        for name in names:
+            stats = framework_score(hosts, name)
+            if stats is None:
+                continue
+            self.need(52)
+            page = self.page()
+            page.fill(WHITE, left, self.y - 36, 86, 48)
+            page.text("F2", 9, left + 8, self.y - 4, name.upper(), INK)
+            page.text("F2", 14, left + 8, self.y - 24, str(stats["score"]), result_color("pass" if stats["score"] >= 80 else "fail"))
+            if name in MAPPED:
+                page.text("F1", 6, left + 36, self.y - 22, "mapped", MUTED)
+            left += 94
+            if left > 520:
+                left = 36
+                self.y -= 56
+        self.y -= 56
 
-    page.text("F1", 8, 36, 28, "PolicyFlow check. A pass means the observed value matched the desired value.", MUTED)
-    return [page]
+    def host_summary(self, hosts):
+        self.need(70)
+        page = self.page()
+        page.text("F2", 13, 36, self.y, "Machines", INK)
+        self.y -= 18
+        page.fill(NAVY, 36, self.y - 6, 540, 20)
+        for left, label in ((44, "Host"), (280, "Pass"), (350, "Fail"), (430, "Score")):
+            page.text("F1", 8, left, self.y, label, WHITE)
+        self.y -= 26
+        for host in hosts:
+            self.need(24)
+            page = self.page()
+            passed, failed, waived, score = count_results(host.get("findings") or [])
+            page.fill((0.985, 0.985, 0.98), 36, self.y - 4, 540, 22)
+            page.text("F1", 9, 44, self.y, clip(host.get("host"), 28), INK)
+            page.text("F1", 9, 280, self.y, str(passed), PASS)
+            page.text("F1", 9, 350, self.y, str(failed), FAIL)
+            page.text("F1", 9, 430, self.y, str(score), INK)
+            self.y -= 24
+
+    def detail_tables(self, hosts):
+        self.need(60)
+        self.page().text("F2", 13, 36, self.y, "Detail", INK)
+        self.y -= 16
+        for host in hosts:
+            self.need(48)
+            self.page().text("F2", 11, 36, self.y, clip(host.get("host"), 40), NAVY)
+            self.y -= 16
+            self.need(22)
+            page = self.page()
+            page.fill(NAVY, 36, self.y - 4, 540, 18)
+            for left, label in ((44, "Check"), (160, "Framework"), (250, "Result"), (320, "Expected"), (450, "Actual")):
+                page.text("F1", 7, left, self.y, label, WHITE)
+            self.y -= 22
+            for index, finding in enumerate(host.get("findings") or []):
+                self.need(22)
+                page = self.page()
+                if index % 2 == 0:
+                    page.fill((0.985, 0.985, 0.98), 36, self.y - 4, 540, 20)
+                names = [name for name in (finding.get("frameworks") or []) if str(name).lower() in self.selected]
+                framework = ", ".join(names) if names else "rule"
+                page.text("F1", 8, 44, self.y, clip(finding.get("name"), 18), INK)
+                page.text("F1", 7, 160, self.y, clip(framework, 16), MUTED)
+                color = result_color(finding.get("result"))
+                page.fill(color, 250, self.y - 3, 46, 13)
+                page.text("F1", 7, 256, self.y, clip(finding.get("result"), 8), WHITE)
+                page.text("F1", 7, 320, self.y, clip(finding.get("desired"), 20), MUTED)
+                page.text("F1", 7, 450, self.y, clip(finding.get("observed"), 22), INK)
+                self.y -= 20
+
+    def footer(self):
+        self.page().text("F1", 8, 36, 28, "A pass means the observed value matched the desired value.", MUTED)
+
+
+def draw_dashboard(hosts, detail, frameworks):
+    document = Document(frameworks)
+    document.header(hosts, detail)
+    document.score_block(hosts)
+    document.framework_block(hosts, frameworks)
+    document.host_summary(hosts)
+    if detail == "full":
+        document.detail_tables(hosts)
+    document.footer()
+    return document.pages
 
 
 def pdf_bytes(pages):
-    objects = [None, None, None]
-    objects[1] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
-    objects[2] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"
+    objects = [None, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"]
     content_ids = []
     page_ids = []
     for page in pages:
@@ -177,7 +279,6 @@ def pdf_bytes(pages):
             "/Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>"
             % (pages_id, content_ids[index])
         )
-
     out = ["%PDF-1.4\n"]
     offsets = [0]
     for number, body in enumerate(objects):
@@ -202,14 +303,16 @@ def main():
         argument_spec=dict(
             dest=dict(type="path", required=True),
             hosts=dict(type="list", required=True),
+            detail=dict(type="str", default="summary", choices=["summary", "full"]),
+            frameworks=dict(type="list", default=[]),
         ),
         supports_check_mode=True,
     )
     hosts = module.params["hosts"]
-    passed, failed, waived, score = totals(hosts)
+    passed, failed, waived, score = count_results(findings_of(hosts))
     if module.check_mode:
         module.exit_json(changed=False, score=score, pass_count=passed, fail_count=failed, waived_count=waived)
-    payload = pdf_bytes(draw_dashboard(hosts))
+    payload = pdf_bytes(draw_dashboard(hosts, module.params["detail"], module.params["frameworks"]))
     dest = module.params["dest"]
     changed = True
     try:
@@ -224,14 +327,7 @@ def main():
             os.makedirs(directory, exist_ok=True)
         with open(dest, "wb") as handle:
             handle.write(payload)
-    module.exit_json(
-        changed=changed,
-        dest=dest,
-        score=score,
-        pass_count=passed,
-        fail_count=failed,
-        waived_count=waived,
-    )
+    module.exit_json(changed=changed, dest=dest, score=score, pass_count=passed, fail_count=failed, waived_count=waived)
 
 
 if __name__ == "__main__":

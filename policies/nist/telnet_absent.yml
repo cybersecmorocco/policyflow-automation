@@ -1,0 +1,6 @@
+id: telnet_absent
+framework: nist
+title: "The telnet client is not installed"
+check: package
+package: telnet
+desired: absent

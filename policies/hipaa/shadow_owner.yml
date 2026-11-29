@@ -1,0 +1,7 @@
+id: shadow_owner
+framework: hipaa
+title: "/etc/shadow is owned by root"
+check: owner
+path: /etc/shadow
+desired: root
+mapped: "yes"

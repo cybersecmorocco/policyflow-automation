@@ -1,0 +1,6 @@
+id: risk_management
+framework: nis2
+title: "The risk-management process is outside a host read"
+check: manual
+desired: "not measurable on the host"
+mapped: "yes"

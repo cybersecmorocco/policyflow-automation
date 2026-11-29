@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Write one policy file per framework check. Titles are original."""
+
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent
+
+SSH = [
+    ("ssh_root_login", "SSH does not allow a direct root login", "sshd", {"key": "permitrootlogin", "desired": "no"}),
+    ("ssh_password_auth", "SSH does not accept passwords", "sshd", {"key": "passwordauthentication", "desired": "no"}),
+    ("ssh_empty_passwords", "SSH rejects empty passwords", "sshd", {"key": "permitemptypasswords", "desired": "no"}),
+    ("ssh_host_based", "SSH does not trust host-based login", "sshd", {"key": "hostbasedauthentication", "desired": "no"}),
+    ("ssh_x11", "SSH does not forward X11", "sshd", {"key": "x11forwarding", "desired": "no"}),
+    ("ssh_max_auth_tries", "SSH limits authentication attempts", "sshd_max", {"key": "maxauthtries", "desired": "4"}),
+    ("ssh_login_grace", "SSH limits the login grace time", "sshd_max", {"key": "logingracetime", "desired": "60"}),
+    ("ssh_client_alive", "SSH drops an idle session", "sshd_max", {"key": "clientaliveinterval", "desired": "900", "nonzero": True}),
+    ("ssh_ignore_rhosts", "SSH ignores rhosts files", "sshd", {"key": "ignorerhosts", "desired": "yes"}),
+    ("ssh_log_level", "SSH logs at info or verbose", "sshd_choice", {"key": "loglevel", "desired": "INFO VERBOSE"}),
+]
+
+SYSCTL = [
+    ("net_ipv4_ip_forward", "The host does not forward IPv4 packets", "net.ipv4.ip_forward", "0"),
+    ("net_ipv4_send_redirects_all", "The host does not send ICMP redirects on all interfaces", "net.ipv4.conf.all.send_redirects", "0"),
+    ("net_ipv4_send_redirects_default", "The host does not send ICMP redirects by default", "net.ipv4.conf.default.send_redirects", "0"),
+    ("net_ipv4_accept_redirects_all", "The host ignores IPv4 ICMP redirects on all interfaces", "net.ipv4.conf.all.accept_redirects", "0"),
+    ("net_ipv4_accept_redirects_default", "The host ignores IPv4 ICMP redirects by default", "net.ipv4.conf.default.accept_redirects", "0"),
+    ("net_ipv4_source_route_all", "The host ignores IPv4 source routed packets on all interfaces", "net.ipv4.conf.all.accept_source_route", "0"),
+    ("net_ipv4_source_route_default", "The host ignores IPv4 source routed packets by default", "net.ipv4.conf.default.accept_source_route", "0"),
+    ("net_ipv4_log_martians_all", "The host logs impossible IPv4 addresses on all interfaces", "net.ipv4.conf.all.log_martians", "1"),
+    ("net_ipv4_log_martians_default", "The host logs impossible IPv4 addresses by default", "net.ipv4.conf.default.log_martians", "1"),
+    ("net_ipv4_rp_filter_all", "The host checks the return path of IPv4 packets", "net.ipv4.conf.all.rp_filter", "1"),
+    ("net_ipv4_rp_filter_default", "The host checks the return path of IPv4 packets by default", "net.ipv4.conf.default.rp_filter", "1"),
+    ("net_ipv4_echo_broadcast", "The host ignores broadcast ICMP echo", "net.ipv4.icmp_echo_ignore_broadcasts", "1"),
+    ("net_ipv4_bogus_errors", "The host ignores bogus ICMP errors", "net.ipv4.icmp_ignore_bogus_error_responses", "1"),
+    ("net_ipv4_tcp_syncookies", "The host uses TCP syncookies", "net.ipv4.tcp_syncookies", "1"),
+    ("net_ipv6_accept_redirects_all", "The host ignores IPv6 ICMP redirects", "net.ipv6.conf.all.accept_redirects", "0"),
+    ("net_ipv6_accept_redirects_default", "The host ignores IPv6 ICMP redirects by default", "net.ipv6.conf.default.accept_redirects", "0"),
+    ("net_ipv6_source_route_all", "The host ignores IPv6 source routed packets", "net.ipv6.conf.all.accept_source_route", "0"),
+    ("net_ipv6_accept_ra_all", "The host ignores IPv6 router advertisements", "net.ipv6.conf.all.accept_ra", "0"),
+    ("net_ipv6_accept_ra_default", "The host ignores IPv6 router advertisements by default", "net.ipv6.conf.default.accept_ra", "0"),
+    ("kernel_aslr", "The host randomizes process address space", "kernel.randomize_va_space", "2"),
+    ("kernel_suid_dump", "The host does not dump core for setuid programs", "fs.suid_dumpable", "0"),
+]
+
+FILES = [
+    ("passwd_mode", "/etc/passwd is not writable by group or other", "/etc/passwd", "644"),
+    ("shadow_mode", "/etc/shadow is readable only by root", "/etc/shadow", "640"),
+    ("group_mode", "/etc/group is not writable by group or other", "/etc/group", "644"),
+    ("gshadow_mode", "/etc/gshadow is readable only by root", "/etc/gshadow", "640"),
+    ("passwd_owner", "/etc/passwd is owned by root", "/etc/passwd", "root"),
+    ("shadow_owner", "/etc/shadow is owned by root", "/etc/shadow", "root"),
+    ("sudoers_mode", "/etc/sudoers is not writable by group or other", "/etc/sudoers", "440"),
+    ("crontab_mode", "/etc/crontab is readable only by root", "/etc/crontab", "600"),
+]
+
+LOGIN = [
+    ("pass_max_days", "Passwords expire within a year", "PASS_MAX_DAYS", "365", "max"),
+    ("pass_min_days", "A password cannot be changed again immediately", "PASS_MIN_DAYS", "1", "min"),
+    ("pass_warn_age", "Users are warned before a password expires", "PASS_WARN_AGE", "7", "min"),
+]
+
+PACKAGES = [
+    ("sudo_installed", "Privilege changes go through sudo", "sudo", "installed"),
+    ("telnet_absent", "The telnet client is not installed", "telnet", "absent"),
+    ("rsh_absent", "The rsh client is not installed", "rsh-client", "absent"),
+]
+
+MOUNTS = [
+    ("/tmp", "tmp_separate", "/tmp is a separate filesystem"),
+    ("/var", "var_separate", "/var is a separate filesystem"),
+    ("/var/tmp", "var_tmp_separate", "/var/tmp is a separate filesystem"),
+    ("/var/log", "var_log_separate", "/var/log is a separate filesystem"),
+    ("/var/log/audit", "var_log_audit_separate", "/var/log/audit is a separate filesystem"),
+    ("/home", "home_separate", "/home is a separate filesystem"),
+]
+
+MANUAL = {
+    "cis": [
+        ("account_review", "Human review of local accounts is outside a host read"),
+        ("banner_approval", "The legal notice text is approved outside the host"),
+        ("wireless", "Wireless interfaces are a hardware review"),
+    ],
+    "disa": [
+        ("account_review", "Human review of local accounts is outside a host read"),
+        ("documentation", "Operational procedure documents are outside a host read"),
+    ],
+    "nist": [
+        ("program_management", "PM family controls are an organization review, not a host read"),
+        ("planning", "PL family controls are an organization review, not a host read"),
+        ("personnel", "PS family controls are an organization review, not a host read"),
+        ("assessment", "CA family controls are an organization review, not a host read"),
+        ("risk", "RA family controls are an organization review, not a host read"),
+        ("supply_chain", "SR family controls are an organization review, not a host read"),
+        ("incident_response", "IR family controls are an organization review, not a host read"),
+        ("maintenance", "MA family controls are an organization review, not a host read"),
+        ("media", "MP family controls are an organization review, not a host read"),
+        ("physical", "PE family controls are an organization review, not a host read"),
+        ("awareness", "AT family controls are an organization review, not a host read"),
+        ("contingency", "CP family controls are an organization review, not a host read"),
+    ],
+    "pci": [
+        ("policy_program", "The written security policy is outside a host read"),
+        ("vendor_accounts", "Shared and vendor accounts are an organization review"),
+        ("quarterly_scan", "External scanning is outside a host read"),
+        ("card_data_storage", "Where card data is stored is an application review"),
+    ],
+    "hipaa": [
+        ("workforce_clearance", "Workforce clearance is outside a host read"),
+        ("transmission_policy", "The transmission policy document is outside a host read"),
+        ("facility_access", "Facility access is outside a host read"),
+    ],
+    "nis2": [
+        ("risk_management", "The risk-management process is outside a host read"),
+        ("incident_handling", "The incident-handling process is outside a host read"),
+        ("continuity", "Business continuity plans are outside a host read"),
+        ("supply_chain", "Supply-chain security is outside a host read"),
+        ("training", "Security training is outside a host read"),
+        ("hr_security", "Personnel security is outside a host read"),
+    ],
+}
+
+
+def yaml_quote(value):
+    text = str(value)
+    if text == "" or any(ch in text for ch in ":#{}[]&*!|>'\"%@` ") or text.lower() in ("yes", "no", "true", "false"):
+        return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    return text
+
+
+def dump(policy):
+    lines = []
+    for key in ("id", "framework", "title", "check", "key", "path", "package", "desired", "names", "mapped", "compare"):
+        if key not in policy:
+            continue
+        value = policy[key]
+        if isinstance(value, list):
+            lines.append("%s:" % key)
+            for item in value:
+                lines.append("  - %s" % yaml_quote(item))
+        else:
+            lines.append("%s: %s" % (key, yaml_quote(value)))
+    return "\n".join(lines) + "\n"
+
+
+def add(bucket, framework, policy_id, title, check, extra, mapped=False):
+    policy = {"id": policy_id, "framework": framework, "title": title, "check": check}
+    policy.update(extra)
+    if mapped:
+        policy["mapped"] = "yes"
+    bucket.append(policy)
+
+
+def build():
+    policies = []
+    for framework in ("cis", "disa", "nist", "pci", "hipaa", "nis2"):
+        mapped = framework in ("hipaa", "nis2")
+        for policy_id, title, check, extra in SSH:
+            if framework == "pci" and policy_id in ("ssh_x11", "ssh_host_based", "ssh_client_alive", "ssh_login_grace"):
+                continue
+            if framework == "hipaa" and policy_id not in ("ssh_root_login", "ssh_password_auth", "ssh_empty_passwords"):
+                continue
+            if framework == "nis2" and policy_id not in ("ssh_root_login", "ssh_password_auth", "ssh_empty_passwords", "ssh_max_auth_tries"):
+                continue
+            add(policies, framework, policy_id, title, check, extra, mapped)
+        if framework in ("cis", "disa", "nist", "pci"):
+            for policy_id, title, key, desired in SYSCTL:
+                extra = {"key": key, "desired": desired}
+                if key.endswith("rp_filter"):
+                    extra["compare"] = "min"
+                add(policies, framework, policy_id, title, "sysctl", extra, mapped)
+        elif framework in ("hipaa", "nis2"):
+            for policy_id, title, key, desired in SYSCTL:
+                if policy_id in ("net_ipv4_ip_forward", "kernel_aslr"):
+                    add(policies, framework, policy_id, title, "sysctl", {"key": key, "desired": desired}, mapped)
+        if framework in ("cis", "disa", "nist", "pci", "hipaa"):
+            for policy_id, title, path, desired in FILES:
+                kind = "owner" if policy_id.endswith("_owner") else "mode"
+                add(policies, framework, policy_id, title, kind, {"path": path, "desired": desired}, mapped)
+        if framework in ("cis", "disa", "nist", "pci"):
+            for policy_id, title, key, desired, bound in LOGIN:
+                add(policies, framework, policy_id, title, "login_" + bound, {"key": key, "desired": desired})
+            for policy_id, title, package, desired in PACKAGES:
+                add(policies, framework, policy_id, title, "package", {"package": package, "desired": desired})
+        if framework in ("cis", "disa"):
+            for path, policy_id, title in MOUNTS:
+                add(policies, framework, policy_id, title, "separate_mount", {"path": path, "desired": "separate"})
+        if framework in ("cis", "disa", "nist", "pci", "hipaa", "nis2"):
+            add(policies, framework, "firewall_default", "The host firewall drops traffic that is not allowed", "firewall_default", {"desired": "drop"}, mapped)
+            add(policies, framework, "logging_service", "A logging or audit service is running", "process", {"names": ["auditd", "rsyslogd", "systemd-journald"], "desired": "running"}, mapped)
+            add(policies, framework, "time_sync", "A time synchronization service is running", "process", {"names": ["chronyd", "systemd-timesyncd", "ntpd"], "desired": "running"}, mapped)
+        if framework in ("cis", "nist"):
+            add(policies, framework, "aide_installed", "File integrity software is installed", "package", {"package": "aide", "desired": "installed"})
+        for policy_id, title in MANUAL[framework]:
+            add(policies, framework, policy_id, title, "manual", {"desired": "not measurable on the host"}, mapped)
+    return policies
+
+
+def main():
+    policies = build()
+    for old in ROOT.glob("*/*.yml"):
+        old.unlink()
+    for policy in policies:
+        folder = ROOT / policy["framework"]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / (policy["id"] + ".yml")).write_text(dump(policy))
+    print("wrote %d policies" % len(policies))
+
+
+if __name__ == "__main__":
+    main()
